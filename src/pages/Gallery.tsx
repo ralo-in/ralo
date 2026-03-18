@@ -8,8 +8,18 @@ import harvesterImg from "@/assets/harvester.jpg";
 import expoImg from "@/assets/gallery-expo.jpg";
 import aerialImg from "@/assets/gallery-aerial.jpg";
 import tractorImg from "@/assets/gallery-tractor.jpg";
+import demo1Img from "@/assets/gallery-demo-1.jpg";
+import showroomImg from "@/assets/gallery-showroom.jpg";
+import farmers1Img from "@/assets/gallery-farmers-1.jpg";
+import farmers2Img from "@/assets/gallery-farmers-2.jpg";
+import farmers3Img from "@/assets/gallery-farmers-3.jpg";
+import farmers4Img from "@/assets/gallery-farmers-4.jpg";
+import demo2Img from "@/assets/gallery-demo-2.jpg";
+import transplanterFieldImg from "@/assets/gallery-transplanter-field.jpg";
+import demo3Img from "@/assets/gallery-demo-3.jpg";
+import demo4Img from "@/assets/gallery-demo-4.jpg";
 
-const categories = ["All", "Machines", "Fields", "Events", "Installations"];
+const categories = ["All", "Machines", "Fields", "Events", "Installations", "Farmers"];
 
 const galleryItems = [
   { src: heroImg, alt: "Ralo paddy transplanter in green field, Telangana", cat: "Machines", location: "Warangal, Telangana" },
@@ -20,9 +30,17 @@ const galleryItems = [
   { src: expoImg, alt: "Ralo exhibition at agricultural technology fair", cat: "Events", location: "Hyderabad, Telangana" },
   { src: aerialImg, alt: "Aerial view of paddy fields in South India", cat: "Fields", location: "Godavari, AP" },
   { src: tractorImg, alt: "Modern tractor in green paddy field", cat: "Machines", location: "Kurnool, AP" },
-  { src: heroImg, alt: "Transplanter demonstration, farmer training event", cat: "Events", location: "Vijayawada, AP" },
+  { src: demo1Img, alt: "Ralo transplanter demo with farmers in paddy field", cat: "Events", location: "Telangana" },
+  { src: showroomImg, alt: "Ralo riding transplanter at showroom with customers", cat: "Machines", location: "Telangana" },
+  { src: farmers1Img, alt: "Happy farmers near lush green paddy fields", cat: "Farmers", location: "Telangana" },
+  { src: farmers2Img, alt: "Ralo team with farmer and transplanter delivery", cat: "Farmers", location: "Telangana" },
+  { src: farmers3Img, alt: "Farmer group visit to Ralo paddy fields", cat: "Farmers", location: "AP" },
+  { src: farmers4Img, alt: "Satisfied farmers standing in green paddy field", cat: "Farmers", location: "AP" },
+  { src: demo2Img, alt: "Transplanter demo with women farmers group", cat: "Events", location: "Telangana" },
+  { src: transplanterFieldImg, alt: "Ralo transplanter operating in waterlogged paddy field", cat: "Machines", location: "AP" },
+  { src: demo3Img, alt: "Farmer training session with Ralo transplanter", cat: "Events", location: "AP" },
+  { src: demo4Img, alt: "Successful paddy transplantation with Ralo machine", cat: "Fields", location: "AP" },
   { src: droneImg, alt: "Precision drone spraying demonstration", cat: "Machines", location: "Raichur, Karnataka" },
-  { src: aerialImg, alt: "Mechanized paddy fields after Ralo solutions", cat: "Fields", location: "Thanjavur, TN" },
   { src: solarImg, alt: "Solar pump powering irrigation canal", cat: "Installations", location: "Bellary, Karnataka" },
 ];
 
@@ -48,7 +66,6 @@ const Gallery = () => {
 
       <section className="py-12">
         <div className="container">
-          {/* Filters */}
           <div className="flex flex-wrap gap-2 mb-8 justify-center">
             {categories.map((cat) => (
               <button
@@ -65,7 +82,6 @@ const Gallery = () => {
             ))}
           </div>
 
-          {/* Grid */}
           <motion.div layout className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
             <AnimatePresence mode="popLayout">
               {filtered.map((item, i) => (
@@ -94,7 +110,6 @@ const Gallery = () => {
         </div>
       </section>
 
-      {/* Lightbox */}
       <AnimatePresence>
         {selectedImage !== null && (
           <motion.div
