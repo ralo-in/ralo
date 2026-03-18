@@ -12,6 +12,16 @@ import combineHarvesterImg from "@/assets/combine-harvester.png";
 
 const allProducts = [
   {
+    image: ridingTransplanterImg, title: "Ralo Riding Transplanter 6", titleTelugu: "రాలో రైడింగ్ ట్రాన్స్‌ప్లాంటర్ 6",
+    description: "6-row high-speed paddy transplanter with 100 sheets of payload. Covers 3 acres per hour and reduces 50% of labour cost.",
+    specs: ["6-Row", "100 Sheets Payload", "3 Acres/Hr", "50% Labor Save"], subsidyEligible: true, category: "Transplanter",
+  },
+  {
+    image: ridingTransplanterImg, title: "Ralo Riding Transplanter 8", titleTelugu: "రాలో రైడింగ్ ట్రాన్స్‌ప్లాంటర్ 8",
+    description: "8-row high-speed paddy transplanter for large-scale operations. Maximum planting efficiency with precision GPS guidance.",
+    specs: ["8-Row", "High Payload", "GPS Enabled", "Auto-Level"], subsidyEligible: true, category: "Transplanter",
+  },
+  {
     image: heroImg, title: "Ralo RT-4 GPS Transplanter", titleTelugu: "రాలో RT-4 GPS ట్రాన్స్‌ప్లాంటర్",
     description: "4-row high-speed paddy planting with GPS-enabled precision. Reduces labor by 30% and increases planting accuracy.",
     specs: ["4-Row", "GPS Enabled", "30% Labor Save", "1 Acre/Hr"], subsidyEligible: true, category: "Transplanter",
@@ -50,6 +60,11 @@ const allProducts = [
     image: solarImg, title: "Ralo SolarFlow 5kW", titleTelugu: "రాలో సోలార్‌ఫ్లో 5kW",
     description: "5kW solar system for medium to large farms. Powers both irrigation pump and farm equipment.",
     specs: ["5 kW", "90% Subsidy", "Dual Output", "IoT Monitor"], subsidyEligible: true, category: "Solar",
+  },
+  {
+    image: combineHarvesterImg, title: "Ralo Combine Harvester", titleTelugu: "రాలో కంబైన్ హార్వెస్టర్",
+    description: "Automated combine harvester with grain tank. Harvest 5 acres per day with minimal grain loss.",
+    specs: ["5 Acres/Day", "Auto Clean", "Low Loss", "AC Cabin"], subsidyEligible: true, category: "Harvester",
   },
   {
     image: harvesterImg, title: "Ralo HarvestPro 200", titleTelugu: "రాలో హార్వెస్ట్‌ప్రో 200",
