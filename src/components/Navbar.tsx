@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import raloLogo from "@/assets/ralo-logo.png";
 
 const navLinks = [
   { label: "Home", path: "/" },
