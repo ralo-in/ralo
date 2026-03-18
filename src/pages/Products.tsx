@@ -7,6 +7,8 @@ import droneImg from "@/assets/drone-spraying.jpg";
 import pumpImg from "@/assets/submersible-pump.jpg";
 import solarImg from "@/assets/solar-irrigation.jpg";
 import harvesterImg from "@/assets/harvester.jpg";
+import ridingTransplanterImg from "@/assets/riding-transplanter.png";
+import combineHarvesterImg from "@/assets/combine-harvester.png";
 
 const allProducts = [
   {
