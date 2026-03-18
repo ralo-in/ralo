@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import raloLogo from "@/assets/ralo-logo.png";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -19,13 +20,7 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-card/90 backdrop-blur-lg border-b border-border">
       <div className="container flex items-center justify-between h-16 md:h-20">
         <Link to="/" className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground font-display font-extrabold text-lg">R</span>
-          </div>
-          <div>
-            <span className="font-display font-extrabold text-xl text-foreground tracking-tight">RALO</span>
-            <span className="hidden sm:block text-[10px] text-muted-foreground font-body -mt-1">AGROTECH</span>
-          </div>
+          <img src={raloLogo} alt="Ralo Agro Genetics Logo" className="h-12 md:h-14 w-auto object-contain" />
         </Link>
 
         {/* Desktop Nav */}
