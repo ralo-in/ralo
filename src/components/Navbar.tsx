@@ -118,6 +118,31 @@ const Navbar = () => {
                   {link.label}
                 </Link>
               ))}
+              {admin ? (
+                <>
+                  <Link
+                    to={admin.role === "product_admin" ? "/admin/products" : "/admin/callbacks"}
+                    onClick={() => setIsOpen(false)}
+                    className="px-4 py-3 rounded-2xl text-sm font-medium bg-muted text-foreground"
+                  >
+                    Dashboard
+                  </Link>
+                  <button
+                    onClick={handleLogout}
+                    className="px-4 py-3 rounded-2xl text-sm font-medium text-left border border-border text-foreground"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/admin/login"
+                  onClick={() => setIsOpen(false)}
+                  className="px-4 py-3 rounded-2xl text-sm font-medium text-foreground hover:bg-muted"
+                >
+                  Admin Login
+                </Link>
+              )}
             </div>
           </motion.div>
         )}
