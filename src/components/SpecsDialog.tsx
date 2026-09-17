@@ -42,6 +42,15 @@ const SpecsDialog = ({ open, onOpenChange, name, description, specs }: SpecsDial
           No specifications are available for this product yet.
         </div>
       )}
+
+      <Link
+        to={`/contact?product=${encodeURIComponent(name)}`}
+        onClick={() => onOpenChange(false)}
+        className="mt-4 w-full py-3 rounded-2xl bg-primary text-primary-foreground font-display font-semibold text-sm flex items-center justify-center gap-2 btn-mechanical"
+      >
+        <PhoneCall className="w-4 h-4" />
+        Request a Callback
+      </Link>
     </DialogContent>
   </Dialog>
 );
