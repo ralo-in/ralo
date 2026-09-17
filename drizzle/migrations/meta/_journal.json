@@ -15,6 +15,13 @@
       "when": 1789655738366,
       "tag": "0001_create_admins_and_role_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1789655780030,
+      "tag": "0002_product_images_storage_policies",
+      "breakpoints": true
     }
   ]
 }
