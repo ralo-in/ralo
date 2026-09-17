@@ -83,7 +83,7 @@ const ProductCard = ({
         <button
           onClick={() => setOpen(true)}
           title={hasSpecs ? "View full specifications" : "No specifications available"}
-          className="w-full mt-auto pt-0 mb-0 mt-5 py-3 bg-primary text-primary-foreground rounded-2xl font-semibold font-display text-sm btn-mechanical hover:bg-primary/90 transition-colors"
+          className="w-full mt-5 py-3 bg-primary text-primary-foreground rounded-2xl font-semibold font-display text-sm btn-mechanical hover:bg-primary/90 transition-colors"
         >
           View Specifications
         </button>
