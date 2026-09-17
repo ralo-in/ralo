@@ -50,7 +50,32 @@ const Navbar = () => {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          <a
+          {admin ? (
+            <>
+              <Link
+                to={admin.role === "product_admin" ? "/admin/products" : "/admin/callbacks"}
+                className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-muted text-foreground text-sm font-semibold"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Dashboard
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 px-4 py-2 rounded-2xl border border-border text-foreground text-sm font-semibold hover:bg-muted"
+              >
+                <LogOut className="w-4 h-4" />
+                Logout
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/admin/login"
+              className="px-4 py-2 rounded-2xl text-sm font-medium text-foreground hover:bg-muted"
+            >
+              Admin
+            </Link>
+          )}
+          <
             href="tel:+919876543210"
             className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-primary text-primary-foreground text-sm font-semibold btn-mechanical"
           >
