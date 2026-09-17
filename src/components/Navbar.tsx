@@ -17,10 +17,12 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const { admin } = useAuth();
+  const { admin, signOut } = useAuth();
 
   const handleLogout = async () => {
-    await signOutAndGoHome();
+    await signOut();
+    setIsOpen(false);
+    navigate("/");
   };
 
   return (
