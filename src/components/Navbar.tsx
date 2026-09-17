@@ -75,7 +75,7 @@ const Navbar = () => {
               Admin
             </Link>
           )}
-          <
+          <a
             href="tel:+919876543210"
             className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-primary text-primary-foreground text-sm font-semibold btn-mechanical"
           >
