@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X, Phone, LogOut, ShieldCheck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import raloLogo from "@/assets/ralo-logo.png";
+import { useAuth } from "@/contexts/AuthContext";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -15,6 +16,14 @@ const navLinks = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { admin, signOut } = useAuth();
+
+  const handleLogout = async () => {
+    await signOut();
+    setIsOpen(false);
+    navigate("/");
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-card/90 backdrop-blur-lg border-b border-border">
@@ -41,6 +50,31 @@ const Navbar = () => {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
+          {admin ? (
+            <>
+              <Link
+                to={admin.role === "product_admin" ? "/admin/products" : "/admin/callbacks"}
+                className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-muted text-foreground text-sm font-semibold"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Dashboard
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 px-4 py-2 rounded-2xl border border-border text-foreground text-sm font-semibold hover:bg-muted"
+              >
+                <LogOut className="w-4 h-4" />
+                Logout
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/admin/login"
+              className="px-4 py-2 rounded-2xl text-sm font-medium text-foreground hover:bg-muted"
+            >
+              Admin
+            </Link>
+          )}
           <a
             href="tel:+919876543210"
             className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-primary text-primary-foreground text-sm font-semibold btn-mechanical"
@@ -84,6 +118,31 @@ const Navbar = () => {
                   {link.label}
                 </Link>
               ))}
+              {admin ? (
+                <>
+                  <Link
+                    to={admin.role === "product_admin" ? "/admin/products" : "/admin/callbacks"}
+                    onClick={() => setIsOpen(false)}
+                    className="px-4 py-3 rounded-2xl text-sm font-medium bg-muted text-foreground"
+                  >
+                    Dashboard
+                  </Link>
+                  <button
+                    onClick={handleLogout}
+                    className="px-4 py-3 rounded-2xl text-sm font-medium text-left border border-border text-foreground"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/admin/login"
+                  onClick={() => setIsOpen(false)}
+                  className="px-4 py-3 rounded-2xl text-sm font-medium text-foreground hover:bg-muted"
+                >
+                  Admin Login
+                </Link>
+              )}
             </div>
           </motion.div>
         )}

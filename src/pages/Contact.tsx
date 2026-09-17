@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, MessageCircle, Send, Clock, FileText } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, Send, Clock, FileText, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const showrooms = [
   { city: "Hyderabad", address: "Miyapur, Hyderabad, Telangana", type: "HQ" },
@@ -10,15 +12,56 @@ const showrooms = [
 ];
 
 const Contact = () => {
+  const [params] = useSearchParams();
+  const productName = params.get("product");
+
   const [formData, setFormData] = useState({
-    name: "", phone: "", email: "", location: "", inquiry: "general", message: "",
+    name: "", phone: "", email: "", location: "", inquiry: productName ? "product" : "general",
+    message: productName ? `I am interested in the ${productName}. Please call me back with price and subsidy details.` : "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!productName) return;
+    setFormData((f) => ({
+      ...f,
+      inquiry: "product",
+      message: `I am interested in the ${productName}. Please call me back with price and subsidy details.`,
+    }));
+  }, [productName]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
+
+    if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setFormError("Please enter a valid email address.");
+      return;
+    }
+
+    setSubmitting(true);
+    const { error } = await supabase.from("contacts").insert({
+      name: formData.name.trim(),
+      phone_number: formData.phone.trim() || null,
+      email: formData.email.trim() || null,
+      location: formData.location.trim() || null,
+      inquiry_type: formData.inquiry,
+      message: formData.message.trim() || "Callback request",
+      is_answered: false,
+      status: "new",
+    });
+    setSubmitting(false);
+
+    if (error) {
+      setFormError("Sorry, we couldn't send your request. Please try again or call us directly.");
+      return;
+    }
+
+    setFormData({ name: "", phone: "", email: "", location: "", inquiry: "general", message: "" });
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+    setTimeout(() => setSubmitted(false), 6000);
   };
 
   return (
@@ -138,12 +181,16 @@ const Contact = () => {
                         placeholder="Tell us about your requirements..."
                       />
                     </div>
+                    {formError && (
+                      <p className="text-sm font-body text-destructive bg-destructive/10 rounded-2xl px-4 py-3">{formError}</p>
+                    )}
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-display font-bold text-base btn-mechanical hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
+                      disabled={submitting}
+                      className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-display font-bold text-base btn-mechanical hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
                     >
-                      <Send className="w-5 h-5" />
-                      Send Message
+                      {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
+                      {submitting ? "Sending…" : "Send Message"}
                     </button>
                   </form>
                 )}
