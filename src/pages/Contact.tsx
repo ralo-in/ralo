@@ -181,12 +181,16 @@ const Contact = () => {
                         placeholder="Tell us about your requirements..."
                       />
                     </div>
+                    {formError && (
+                      <p className="text-sm font-body text-destructive bg-destructive/10 rounded-2xl px-4 py-3">{formError}</p>
+                    )}
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-display font-bold text-base btn-mechanical hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
+                      disabled={submitting}
+                      className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-display font-bold text-base btn-mechanical hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
                     >
-                      <Send className="w-5 h-5" />
-                      Send Message
+                      {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
+                      {submitting ? "Sending…" : "Send Message"}
                     </button>
                   </form>
                 )}
