@@ -20,7 +20,11 @@ export type Database = {
           email: string
           full_name: string
           id: string
+          last_login: string | null
           role: string
+          status: string
+          updated_at: string
+          user_code: string | null
           user_id: string
         }
         Insert: {
@@ -28,7 +32,11 @@ export type Database = {
           email: string
           full_name: string
           id?: string
+          last_login?: string | null
           role: string
+          status?: string
+          updated_at?: string
+          user_code?: string | null
           user_id: string
         }
         Update: {
@@ -36,7 +44,11 @@ export type Database = {
           email?: string
           full_name?: string
           id?: string
+          last_login?: string | null
           role?: string
+          status?: string
+          updated_at?: string
+          user_code?: string | null
           user_id?: string
         }
         Relationships: []
