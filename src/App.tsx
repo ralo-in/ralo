@@ -17,6 +17,8 @@ import NotFound from "./pages/NotFound.tsx";
 import AdminLogin from "./pages/admin/AdminLogin.tsx";
 import AdminProducts from "./pages/admin/AdminProducts.tsx";
 import AdminCallbacks from "./pages/admin/AdminCallbacks.tsx";
+import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
+import AdminTeam from "./pages/admin/AdminTeam.tsx";
 
 const queryClient = new QueryClient();
 
