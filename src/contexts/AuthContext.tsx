@@ -28,7 +28,7 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 async function fetchAdmin(userId: string): Promise<AdminProfile | null> {
   const { data, error } = await supabase
     .from("admins")
-    .select("user_id, email, full_name, role")
+    .select("user_id, email, full_name, role, status, user_code")
     .eq("user_id", userId)
     .maybeSingle();
 
@@ -38,6 +38,8 @@ async function fetchAdmin(userId: string): Promise<AdminProfile | null> {
     email: data.email,
     fullName: data.full_name,
     role: data.role as AdminRole,
+    status: data.status ?? "active",
+    userCode: data.user_code ?? null,
   };
 }
 
