@@ -9,6 +9,8 @@ export interface AdminProfile {
   email: string;
   fullName: string;
   role: AdminRole;
+  status: string;
+  userCode: string | null;
 }
 
 interface AuthContextValue {
