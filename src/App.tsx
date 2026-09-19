@@ -38,6 +38,22 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/team"
+              element={
+                <ProtectedRoute allowedRoles={["product_admin"]}>
+                  <AdminTeam />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/admin/products"
               element={
                 <ProtectedRoute allowedRoles={["product_admin"]}>
