@@ -33,8 +33,6 @@ const AdminLayout = ({ title, subtitle, children }: AdminLayoutProps) => {
     { label: "Products", path: "/admin/products", icon: Package, show: isAdmin },
     { label: "Callbacks", path: "/admin/callbacks", icon: PhoneCall, show: true },
     { label: "Admin & Staff", path: "/admin/team", icon: Users, show: isAdmin },
-    { label: "Analytics", path: "/admin/analytics", icon: BarChart3, show: true },
-    { label: "Settings", path: "/admin/settings", icon: Settings, show: true },
   ].filter((l) => l.show);
 
   const handleLogout = async () => {
