@@ -38,7 +38,19 @@ const AdminLogin = () => {
       return;
     }
 
-    navigate(profile.role === "product_admin" ? "/admin/products" : "/admin/callbacks", { replace: true });
+    if (profile.status !== "active") {
+      await supabase.auth.signOut();
+      setError("This account has been deactivated. Please contact an administrator.");
+      setSubmitting(false);
+      return;
+    }
+
+    await supabase
+      .from("admins")
+      .update({ last_login: new Date().toISOString() })
+      .eq("user_id", profile.userId);
+
+    navigate("/admin", { replace: true });
   };
 
   return (
