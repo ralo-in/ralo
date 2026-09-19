@@ -13,8 +13,8 @@ const AdminLogin = () => {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && user && admin) {
-      navigate(admin.role === "product_admin" ? "/admin/products" : "/admin/callbacks", { replace: true });
+    if (!authLoading && user && admin && admin.status === "active") {
+      navigate("/admin", { replace: true });
     }
   }, [authLoading, user, admin, navigate]);
 
