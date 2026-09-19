@@ -1,17 +1,6 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import {
-  BarChart3,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Package,
-  PhoneCall,
-  Settings,
-  ShieldCheck,
-  Users,
-  X,
-} from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, Package, PhoneCall, ShieldCheck, Users, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface AdminLayoutProps {
