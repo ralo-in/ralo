@@ -53,7 +53,7 @@ const Navbar = () => {
           {admin ? (
             <>
               <Link
-                to={admin.role === "product_admin" ? "/admin/products" : "/admin/callbacks"}
+                to="/admin"
                 className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-muted text-foreground text-sm font-semibold"
               >
                 <ShieldCheck className="w-4 h-4" />
@@ -121,7 +121,7 @@ const Navbar = () => {
               {admin ? (
                 <>
                   <Link
-                    to={admin.role === "product_admin" ? "/admin/products" : "/admin/callbacks"}
+                    to="/admin"
                     onClick={() => setIsOpen(false)}
                     className="px-4 py-3 rounded-2xl text-sm font-medium bg-muted text-foreground"
                   >

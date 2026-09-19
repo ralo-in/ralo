@@ -17,6 +17,8 @@ import NotFound from "./pages/NotFound.tsx";
 import AdminLogin from "./pages/admin/AdminLogin.tsx";
 import AdminProducts from "./pages/admin/AdminProducts.tsx";
 import AdminCallbacks from "./pages/admin/AdminCallbacks.tsx";
+import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
+import AdminTeam from "./pages/admin/AdminTeam.tsx";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +37,22 @@ const App = () => (
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/admin/login" element={<AdminLogin />} />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/team"
+              element={
+                <ProtectedRoute allowedRoles={["product_admin"]}>
+                  <AdminTeam />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/admin/products"
               element={
