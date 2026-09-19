@@ -121,7 +121,7 @@ const Navbar = () => {
               {admin ? (
                 <>
                   <Link
-                    to={admin.role === "product_admin" ? "/admin/products" : "/admin/callbacks"}
+                    to="/admin"
                     onClick={() => setIsOpen(false)}
                     className="px-4 py-3 rounded-2xl text-sm font-medium bg-muted text-foreground"
                   >
