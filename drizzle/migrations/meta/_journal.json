@@ -29,6 +29,13 @@
       "when": 1789725377396,
       "tag": "0003_extend_admins_team_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1789799995822,
+      "tag": "0004_admins_self_update_last_login",
+      "breakpoints": true
     }
   ]
 }
