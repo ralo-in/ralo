@@ -44,13 +44,14 @@ const ProductCard = ({
     >
       <Link
         to={href}
-        className="aspect-square bg-muted rounded-xl sm:rounded-2xl mb-3 sm:mb-4 overflow-hidden flex items-center justify-center p-2"
+        aria-label={`View details for ${title}`}
+        className="aspect-square bg-muted rounded-xl sm:rounded-2xl mb-3 sm:mb-4 overflow-hidden flex items-center justify-center p-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         {src ? (
           <img
             src={src}
             alt={title}
-            className="max-w-full max-h-full object-contain"
+            className="max-w-full max-h-full object-contain pointer-events-none"
             loading="lazy"
             onError={() => {
               if (!imagePath || imageRetry >= 1) return;

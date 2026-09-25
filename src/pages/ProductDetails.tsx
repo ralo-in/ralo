@@ -1,19 +1,41 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, Info, Send } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ImageOff, Info, Quote, Send, Star } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { toSpecList } from "@/lib/productImages";
+import { toSpecList, useProductImage } from "@/lib/productImages";
 import EnquiryDialog, { ImageGallery } from "@/components/EnquiryDialog";
+import { Button } from "@/components/ui/button";
+import { testimonials } from "@/data/testimonials";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Product = Tables<"products">;
+
+function ProductThumbnail({ product }: { product: Product }) {
+  const image = useProductImage(product.product_images?.[0] ?? null);
+
+  return (
+    <Link
+      to={`/products/${product.id}`}
+      aria-label={`View ${product.product_name}`}
+      className="group block min-w-[8.5rem] sm:min-w-[10rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-xl"
+    >
+      <div className="aspect-square rounded-xl border border-border bg-muted overflow-hidden flex items-center justify-center p-2 transition-colors group-hover:border-primary">
+        {image ? (
+          <img src={image} alt={product.product_name} className="w-full h-full object-contain" loading="lazy" />
+        ) : (
+          <ImageOff className="w-8 h-8 text-muted-foreground/50" />
+        )}
+      </div>
+      <p className="mt-2 text-xs font-display font-semibold text-foreground line-clamp-2">{product.product_name}</p>
+    </Link>
+  );
+}
 
 const ProductDetails = () => {
   const { id } = useParams();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [enquiry, setEnquiry] = useState<string | null>(null);
-  const scrolled = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -26,9 +48,7 @@ const ProductDetails = () => {
       .then(({ data }) => {
         if (!active) return;
         const list = data ?? [];
-        // Start with the selected product, then continue through the rest of the catalogue.
-        const idx = list.findIndex((p) => p.id === id);
-        setProducts(idx > 0 ? [...list.slice(idx), ...list.slice(0, idx)] : list);
+        setProducts(list);
         setLoading(false);
       });
     return () => {
@@ -37,13 +57,11 @@ const ProductDetails = () => {
   }, [id]);
 
   useEffect(() => {
-    if (!loading && !scrolled.current) {
-      scrolled.current = true;
-      window.scrollTo({ top: 0 });
-    }
-  }, [loading]);
+    if (!loading) window.scrollTo({ top: 0 });
+  }, [id, loading]);
 
-  const found = products.some((p) => p.id === id);
+  const selected = products.find((product) => product.id === id);
+  const related = products.filter((product) => product.id !== id);
 
   return (
     <div className="min-h-screen pt-24 pb-24 md:pb-16">
@@ -57,41 +75,33 @@ const ProductDetails = () => {
 
         {loading && <p className="text-center text-sm text-muted-foreground font-body py-24">Loading product…</p>}
 
-        {!loading && !found && (
+        {!loading && !selected && (
           <p className="text-center text-sm text-muted-foreground font-body py-24">This product could not be found.</p>
         )}
 
-        {!loading && found && (
-          <div className="space-y-16 md:space-y-24">
-            {products.map((p, i) => {
-              const specs = toSpecList(p.specifications);
+        {!loading && selected && (
+          <div>
+            {(() => {
+              const specs = toSpecList(selected.specifications);
               return (
-                <section
-                  key={p.id}
-                  id={`product-${p.id}`}
-                  className={`grid md:grid-cols-2 gap-6 md:gap-12 items-start min-w-0 ${i > 0 ? "pt-16 md:pt-24 border-t border-border" : ""}`}
-                >
+                <section className="grid md:grid-cols-2 gap-6 md:gap-12 items-start min-w-0">
                   <div className="min-w-0">
-                    <ImageGallery paths={p.product_images ?? []} name={p.product_name} />
+                    <ImageGallery paths={selected.product_images ?? []} name={selected.product_name} />
                   </div>
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-3">
-                      {p.category && (
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-primary font-display">{p.category}</span>
+                      {selected.category && (
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-primary font-display">{selected.category}</span>
                       )}
-                      {p.subsidy_eligible && (
+                      {selected.subsidy_eligible && (
                         <span className="bg-accent text-accent-foreground px-3 py-0.5 rounded-full text-[10px] font-black uppercase">
                           Subsidy Eligible
                         </span>
                       )}
                     </div>
-                    {i === 0 ? (
-                      <h1 className="text-3xl md:text-4xl font-display font-extrabold text-foreground break-words">{p.product_name}</h1>
-                    ) : (
-                      <h2 className="text-3xl md:text-4xl font-display font-extrabold text-foreground break-words">{p.product_name}</h2>
-                    )}
-                    <p className="mt-4 text-muted-foreground font-body leading-relaxed whitespace-pre-line">{p.product_disc}</p>
+                    <h1 className="text-3xl md:text-4xl font-display font-extrabold text-foreground break-words">{selected.product_name}</h1>
+                    <p className="mt-4 text-muted-foreground font-body leading-relaxed whitespace-pre-line">{selected.product_disc}</p>
 
                     <h3 className="mt-6 mb-3 text-sm font-display font-bold uppercase tracking-widest text-foreground">Specifications</h3>
                     {specs.length > 0 ? (
@@ -113,18 +123,49 @@ const ProductDetails = () => {
                       </div>
                     )}
 
-                    <button
-                      type="button"
-                      onClick={() => setEnquiry(p.product_name)}
-                      className="mt-6 w-full sm:w-auto px-8 py-3 rounded-2xl bg-primary text-primary-foreground font-display font-semibold text-sm inline-flex items-center justify-center gap-2 btn-mechanical hover:bg-primary/90 transition-colors"
-                    >
+                    <Button type="button" onClick={() => setEnquiry(selected.product_name)} className="mt-6 w-full sm:w-auto h-12 px-8 rounded-2xl font-display font-semibold btn-mechanical">
                       <Send className="w-4 h-4" />
                       Enquire Now
-                    </button>
+                    </Button>
                   </div>
                 </section>
               );
-            })}
+            })()}
+
+            {related.length > 0 && (
+              <section className="mt-16 pt-12 border-t border-border">
+                <h2 className="text-xl md:text-2xl font-display font-extrabold text-foreground">More Product Images</h2>
+                <div className="mt-5 flex gap-4 overflow-x-auto pb-3 snap-x [scrollbar-width:thin]">
+                  {related.map((product) => (
+                    <div key={product.id} className="snap-start"><ProductThumbnail product={product} /></div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <section className="mt-14 pt-12 border-t border-border">
+              <div className="text-center mb-8">
+                <span className="text-xs font-bold uppercase tracking-widest text-primary font-display">Customer Reviews</span>
+                <h2 className="text-2xl md:text-3xl font-display font-extrabold text-foreground mt-2">Trusted by Farmers Across South India</h2>
+              </div>
+              <div className="grid md:grid-cols-3 gap-5">
+                {testimonials.map((review) => (
+                  <article key={review.name} className="bg-card p-5 rounded-2xl border border-border shadow-card">
+                    <Quote className="w-7 h-7 text-primary/20 mb-3" />
+                    <p className="text-sm text-foreground font-body leading-relaxed">{review.text}</p>
+                    <div className="flex items-center gap-1 mt-4" aria-label={`${review.rating} out of 5 stars`}>
+                      {Array.from({ length: review.rating }).map((_, index) => (
+                        <Star key={index} className="w-4 h-4 fill-primary text-primary" />
+                      ))}
+                    </div>
+                    <div className="mt-3 pt-3 border-t border-border">
+                      <p className="font-display font-bold text-sm text-foreground">{review.name}</p>
+                      <p className="text-xs text-muted-foreground font-body">{review.location}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
           </div>
         )}
       </div>
