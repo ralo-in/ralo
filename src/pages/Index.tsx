@@ -56,7 +56,9 @@ function HomeProductGrid() {
     return <p className="text-center text-sm text-muted-foreground font-body py-12">Loading products…</p>;
   }
   if (products.length === 0) {
-    return <p className="text-center text-sm text-muted-foreground font-body py-12">No products have been published yet.</p>;
+    return (
+      <p className="text-center text-sm text-muted-foreground font-body py-12">No products have been published yet.</p>
+    );
   }
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
@@ -97,7 +99,7 @@ function useCountUp(target: number, duration = 2000) {
           tick();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
@@ -106,12 +108,13 @@ function useCountUp(target: number, duration = 2000) {
   return { count, ref };
 }
 
-const StatItem = ({ stat }: { stat: typeof stats[0] }) => {
+const StatItem = ({ stat }: { stat: (typeof stats)[0] }) => {
   const { count, ref } = useCountUp(stat.value);
   return (
     <div ref={ref} className="text-center">
       <div className="text-4xl md:text-5xl font-display font-extrabold text-primary tabular-nums">
-        {count.toLocaleString()}{stat.suffix}
+        {count.toLocaleString()}
+        {stat.suffix}
       </div>
       <p className="text-sm font-semibold text-foreground mt-2 font-display">{stat.label}</p>
       <p className="text-xs text-muted-foreground font-telugu">{stat.labelTe}</p>
@@ -125,7 +128,11 @@ const Index = () => {
       {/* Hero */}
       <section className="relative min-h-[90vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="Ralo paddy transplanter in green Telangana paddy field" className="w-full h-full object-cover" />
+          <img
+            src={heroImg}
+            alt="Ralo paddy transplanter in green Telangana paddy field"
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
         </div>
         <div className="container relative z-10 py-32 md:py-40">
@@ -141,11 +148,10 @@ const Index = () => {
             <h1 className="text-4xl md:text-6xl font-display font-extrabold text-primary-foreground leading-[1.1] tracking-tight">
               The Future of Paddy is Here.
             </h1>
-            <p className="text-xl md:text-2xl font-telugu text-primary-foreground/80 mt-3">
-              వరి సాగులో నవశకం.
-            </p>
+            <p className="text-xl md:text-2xl font-telugu text-primary-foreground/80 mt-3">వరి సాగులో నవశకం.</p>
             <p className="text-lg text-primary-foreground/70 mt-6 font-body max-w-lg leading-relaxed">
-              10,000+ machines sold because they don't stop working. Neither do we. Empowering farmers across Telangana, Andhra Pradesh, Karnataka & Tamil Nadu.
+              10,000+ machines sold because they don't stop working. Neither do we. Empowering farmers across 10+
+              states.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <Link
@@ -171,7 +177,10 @@ const Index = () => {
       <section className="bg-primary py-4 overflow-hidden">
         <div className="flex animate-ticker whitespace-nowrap">
           {[...trustItems, ...trustItems].map((item, i) => (
-            <span key={i} className="text-primary-foreground text-sm font-bold font-display mx-8 flex items-center gap-2">
+            <span
+              key={i}
+              className="text-primary-foreground text-sm font-bold font-display mx-8 flex items-center gap-2"
+            >
               <span className="w-1.5 h-1.5 rounded-full bg-primary-foreground/50" />
               {item}
             </span>
