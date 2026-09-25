@@ -6,6 +6,7 @@ import ProductCard from "@/components/ProductCard";
 import heroImg from "@/assets/hero-transplanter.jpg";
 import { supabase } from "@/integrations/supabase/client";
 import { toSpecList } from "@/lib/productImages";
+import { sortByProductPriority } from "@/lib/productSort";
 import type { Tables } from "@/integrations/supabase/types";
 import { testimonials } from "@/data/testimonials";
 
@@ -40,7 +41,7 @@ function useHomeProducts() {
       .order("created_at", { ascending: true })
       .then(({ data }) => {
         if (!active) return;
-        setProducts(data ?? []);
+        setProducts(sortByProductPriority(data ?? []));
         setLoading(false);
       });
     return () => {
