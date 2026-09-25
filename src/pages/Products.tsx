@@ -4,6 +4,7 @@ import { AlertCircle, Filter, Loader2, PackageOpen } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import { supabase } from "@/integrations/supabase/client";
 import { toSpecList } from "@/lib/productImages";
+import { sortByProductPriority } from "@/lib/productSort";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Product = Tables<"products">;
@@ -27,7 +28,7 @@ const Products = () => {
 
       if (!active) return;
       if (fetchError) setError(fetchError.message);
-      else setProducts(data ?? []);
+      else setProducts(sortByProductPriority(data ?? []));
       setLoading(false);
     })();
     return () => {
