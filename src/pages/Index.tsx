@@ -4,10 +4,9 @@ import { motion } from "framer-motion";
 import { ArrowRight, ChevronRight, Star, Quote } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import heroImg from "@/assets/hero-transplanter.jpg";
-import droneImg from "@/assets/drone-spraying.jpg";
-import pumpImg from "@/assets/submersible-pump.jpg";
-import solarImg from "@/assets/solar-irrigation.jpg";
-import harvesterImg from "@/assets/harvester.jpg";
+import { supabase } from "@/integrations/supabase/client";
+import { toSpecList } from "@/lib/productImages";
+import type { Tables } from "@/integrations/supabase/types";
 
 const trustItems = [
   "10,000+ Machines Sold",
@@ -46,53 +45,30 @@ const testimonials = [
   },
 ];
 
-const products = [
-  {
-    image: heroImg,
-    title: "Ralo RT-4 GPS Transplanter",
-    titleTelugu: "రాలో RT-4 GPS ట్రాన్స్‌ప్లాంటర్",
-    description: "4-row high-speed paddy planting. GPS-enabled precision with 30% labor reduction.",
-    specs: ["4-Row", "GPS Enabled", "30% Labor Save", "1 Acre/Hr"],
-    subsidyEligible: true,
-    category: "Transplanter",
-  },
-  {
-    image: droneImg,
-    title: "Ralo AgroDrone X1",
-    titleTelugu: "రాలో అగ్రోడ్రోన్ X1",
-    description: "10L capacity agricultural drone for precision spraying. Covers 8 acres per battery cycle.",
-    specs: ["10L Tank", "8 Acres/Cycle", "Auto-Flight", "RTK GPS"],
-    subsidyEligible: true,
-    category: "Drone",
-  },
-  {
-    image: pumpImg,
-    title: "Ralo SubMax 5HP",
-    titleTelugu: "రాలో సబ్‌మ్యాక్స్ 5HP",
-    description: "Heavy-duty submersible pump designed for South Indian bore wells. Corrosion-resistant body.",
-    specs: ["5 HP", "SS Impeller", "200ft Depth", "Energy Star"],
-    subsidyEligible: false,
-    category: "Pump",
-  },
-  {
-    image: solarImg,
-    title: "Ralo SolarFlow 3kW",
-    titleTelugu: "రాలో సోలార్‌ఫ్లో 3kW",
-    description: "Solar-powered irrigation system. Zero electricity cost with government subsidy up to 90%.",
-    specs: ["3 kW", "90% Subsidy", "Zero Bills", "25yr Warranty"],
-    subsidyEligible: true,
-    category: "Solar",
-  },
-  {
-    image: harvesterImg,
-    title: "Ralo HarvestPro 200",
-    titleTelugu: "రాలో హార్వెస్ట్‌ప్రో 200",
-    description: "Automated paddy harvester with grain tank. Harvest 5 acres per day with minimal grain loss.",
-    specs: ["5 Acres/Day", "Auto Clean", "Low Loss", "AC Cabin"],
-    subsidyEligible: true,
-    category: "Harvester",
-  },
-];
+type Product = Tables<"products">;
+
+function useHomeProducts() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    supabase
+      .from("products")
+      .select("*")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: true })
+      .then(({ data }) => {
+        if (!active) return;
+        setProducts(data ?? []);
+        setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  return { products, loading };
+}
 
 function useCountUp(target: number, duration = 2000) {
   const [count, setCount] = useState(0);
@@ -220,11 +196,7 @@ const Index = () => {
               దక్షిణ భారత పొలాల కోసం నిర్మించిన యంత్రాలు
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {products.map((product) => (
-              <ProductCard key={product.title} {...product} />
-            ))}
-          </div>
+          <HomeProductGrid />
           <div className="text-center mt-10">
             <Link
               to="/products"
