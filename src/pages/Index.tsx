@@ -70,6 +70,31 @@ function useHomeProducts() {
   return { products, loading };
 }
 
+function HomeProductGrid() {
+  const { products, loading } = useHomeProducts();
+  if (loading) {
+    return <p className="text-center text-sm text-muted-foreground font-body py-12">Loading products…</p>;
+  }
+  if (products.length === 0) {
+    return <p className="text-center text-sm text-muted-foreground font-body py-12">No products have been published yet.</p>;
+  }
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+      {products.slice(0, 8).map((p) => (
+        <ProductCard
+          key={p.id}
+          imagePath={p.product_images?.[0] ?? null}
+          title={p.product_name}
+          description={p.product_disc}
+          specs={toSpecList(p.specifications)}
+          subsidyEligible={p.subsidy_eligible}
+          category={p.category}
+        />
+      ))}
+    </div>
+  );
+}
+
 function useCountUp(target: number, duration = 2000) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
