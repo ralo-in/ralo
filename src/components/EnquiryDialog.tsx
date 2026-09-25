@@ -11,17 +11,6 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { resolveProductImage } from "@/lib/productImages";
 
-interface SpecsDialogProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  name: string;
-  description: string;
-  specs: string[];
-  /** Storage paths or URLs of all product images */
-  imagePaths?: string[];
-  /** Bundled fallback image */
-  image?: string;
-}
 
 const enquirySchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(100, "Name is too long"),

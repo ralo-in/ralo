@@ -83,8 +83,8 @@ function HomeProductGrid() {
       {products.slice(0, 8).map((p) => (
         <ProductCard
           key={p.id}
+          id={p.id}
           imagePath={p.product_images?.[0] ?? null}
-          imagePaths={p.product_images ?? []}
           title={p.product_name}
           description={p.product_disc}
           specs={toSpecList(p.specifications)}
