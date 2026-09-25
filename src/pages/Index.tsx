@@ -130,7 +130,7 @@ const Index = () => {
       <section className="relative min-h-[45vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src={heroBanner.url}
+            src={heroBanner}
             alt="Ralo rice transplanters in a green paddy field at sunrise"
             className="w-full h-full object-cover object-center"
           />
