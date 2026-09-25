@@ -109,12 +109,11 @@ const Products = () => {
                 {filtered.map((product) => (
                   <ProductCard
                     key={product.id}
+                    id={product.id}
                     imagePath={product.product_images?.[0] ?? null}
-                    imagePaths={product.product_images ?? []}
                     title={product.product_name}
                     description={product.product_disc}
                     specs={toSpecList(product.specifications)}
-                    fullSpecs={toSpecList(product.specifications)}
                     subsidyEligible={product.subsidy_eligible}
                     category={product.category}
                   />

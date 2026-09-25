@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, ChevronLeft, ChevronRight, ImageOff, Info, Loader2, Send } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, ImageOff, Loader2, Send } from "lucide-react";
 import { z } from "zod";
 import {
   Dialog,
@@ -11,17 +11,6 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { resolveProductImage } from "@/lib/productImages";
 
-interface SpecsDialogProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  name: string;
-  description: string;
-  specs: string[];
-  /** Storage paths or URLs of all product images */
-  imagePaths?: string[];
-  /** Bundled fallback image */
-  image?: string;
-}
 
 const enquirySchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(100, "Name is too long"),
@@ -39,7 +28,7 @@ const enquirySchema = z.object({
   message: z.string().trim().max(1800, "Message is too long"),
 });
 
-function ImageGallery({ paths, fallback, name }: { paths: string[]; fallback?: string; name: string }) {
+export function ImageGallery({ paths, fallback, name }: { paths: string[]; fallback?: string; name: string }) {
   const [urls, setUrls] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [index, setIndex] = useState(0);
@@ -96,7 +85,7 @@ function ImageGallery({ paths, fallback, name }: { paths: string[]; fallback?: s
             key={u}
             src={u}
             alt={`${name} photo ${i + 1}`}
-            className="w-full shrink-0 snap-center aspect-[4/3] object-cover"
+            className="w-full shrink-0 snap-center aspect-[4/3] object-contain"
           />
         ))}
       </div>
@@ -137,7 +126,7 @@ function ImageGallery({ paths, fallback, name }: { paths: string[]; fallback?: s
   );
 }
 
-function EnquiryForm({ productName }: { productName: string }) {
+export function EnquiryForm({ productName }: { productName: string }) {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -184,9 +173,8 @@ function EnquiryForm({ productName }: { productName: string }) {
     "w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm font-body text-foreground focus:outline-none focus:ring-2 focus:ring-ring";
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-border p-4 space-y-3" noValidate>
+    <form onSubmit={submit} className="space-y-3" noValidate>
       <div>
-        <h3 className="font-display font-bold text-foreground">Enquire Now</h3>
         <p className="text-xs text-muted-foreground font-body">
           Enquiry for: <span className="font-semibold text-primary">{productName}</span>
         </p>
@@ -218,44 +206,32 @@ function EnquiryForm({ productName }: { productName: string }) {
         className="w-full py-3 rounded-2xl bg-primary text-primary-foreground font-display font-semibold text-sm flex items-center justify-center gap-2 btn-mechanical disabled:opacity-60"
       >
         {status === "sending" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-        Enquire Now
+        Submit
       </button>
     </form>
   );
 }
 
-const SpecsDialog = ({ open, onOpenChange, name, description, specs, imagePaths = [], image }: SpecsDialogProps) => (
-  <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="max-w-lg rounded-3xl max-h-[90vh] overflow-y-auto">
-      <DialogHeader>
-        <DialogTitle className="font-display text-xl text-foreground">{name}</DialogTitle>
-        <DialogDescription className="font-body text-sm leading-relaxed">{description}</DialogDescription>
-      </DialogHeader>
-
-      {open && <ImageGallery paths={imagePaths} fallback={image} name={name} />}
-
-      {specs.length > 0 ? (
-        <ul className="mt-2 grid sm:grid-cols-2 gap-2">
-          {specs.map((spec, i) => (
-            <li
-              key={`${spec}-${i}`}
-              className="flex items-start gap-2 rounded-2xl bg-muted/70 px-3 py-2.5 text-sm font-body text-foreground"
-            >
-              <CheckCircle2 className="w-4 h-4 text-accent mt-0.5 shrink-0" />
-              <span>{spec}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="mt-2 flex items-center gap-2 rounded-2xl bg-muted px-4 py-4 text-sm font-body text-muted-foreground">
-          <Info className="w-4 h-4 shrink-0" />
-          No specifications are available for this product yet.
-        </div>
-      )}
-
-      {open && <EnquiryForm key={name} productName={name} />}
-    </DialogContent>
-  </Dialog>
-);
-
-export default SpecsDialog;
+export default function EnquiryDialog({
+  open,
+  onOpenChange,
+  productName,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  productName: string;
+}) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-md rounded-3xl max-h-[90vh] overflow-y-auto overflow-x-hidden">
+        <DialogHeader>
+          <DialogTitle className="font-display text-xl text-foreground">Enquire Now</DialogTitle>
+          <DialogDescription className="font-body text-sm">
+            Share your details and our team will call you back.
+          </DialogDescription>
+        </DialogHeader>
+        {open && <EnquiryForm key={productName} productName={productName} />}
+      </DialogContent>
+    </Dialog>
+  );
+}
