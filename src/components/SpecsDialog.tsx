@@ -150,7 +150,10 @@ function EnquiryForm({ productName }: { productName: string }) {
     const parsed = enquirySchema.safeParse(form);
     if (!parsed.success) {
       const errs: Record<string, string> = {};
-      parsed.error.issues.forEach((i) => (errs[String(i.path[0])] = i.message));
+      parsed.error.issues.forEach((i) => {
+        const k = String(i.path[0]);
+        if (!errs[k]) errs[k] = i.message;
+      });
       setErrors(errs);
       return;
     }
