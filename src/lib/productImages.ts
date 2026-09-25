@@ -3,32 +3,48 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const PRODUCT_BUCKET = "product_images";
 
-const cache = new Map<string, string>();
+const SIGNED_URL_TTL_SECONDS = 60 * 60;
+const CACHE_TTL_MS = 50 * 60 * 1000;
+
+type CachedImage = {
+  url: string;
+  expiresAt: number;
+};
+
+const cache = new Map<string, CachedImage>();
+
+export function clearProductImageCache(value?: string | null) {
+  if (value) cache.delete(value);
+}
 
 /** Resolves a stored value (either a full URL or a storage object path) to a displayable URL. */
 export async function resolveProductImage(value?: string | null): Promise<string | null> {
   if (!value) return null;
   if (/^https?:\/\//i.test(value)) return value;
-  if (cache.has(value)) return cache.get(value)!;
-  const { data, error } = await supabase.storage.from(PRODUCT_BUCKET).createSignedUrl(value, 60 * 60);
+  const cached = cache.get(value);
+  if (cached && cached.expiresAt > Date.now()) return cached.url;
+  if (cached) cache.delete(value);
+
+  const { data, error } = await supabase.storage.from(PRODUCT_BUCKET).createSignedUrl(value, SIGNED_URL_TTL_SECONDS);
   if (error || !data?.signedUrl) return null;
-  cache.set(value, data.signedUrl);
+  cache.set(value, { url: data.signedUrl, expiresAt: Date.now() + CACHE_TTL_MS });
   return data.signedUrl;
 }
 
 /** Hook version for components that render a single image. */
-export function useProductImage(value?: string | null) {
+export function useProductImage(value?: string | null, refreshKey = 0) {
   const [url, setUrl] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
+    setUrl(null);
     resolveProductImage(value).then((resolved) => {
       if (active) setUrl(resolved);
     });
     return () => {
       active = false;
     };
-  }, [value]);
+  }, [value, refreshKey]);
 
   return url;
 }

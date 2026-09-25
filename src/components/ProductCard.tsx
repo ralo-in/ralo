@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ImageOff } from "lucide-react";
 import SpecsDialog from "@/components/SpecsDialog";
-import { useProductImage } from "@/lib/productImages";
+import { clearProductImageCache, useProductImage } from "@/lib/productImages";
 
 interface ProductCardProps {
   /** Direct URL (bundled asset) */
@@ -32,7 +32,8 @@ const ProductCard = ({
   category,
 }: ProductCardProps) => {
   const [open, setOpen] = useState(false);
-  const resolved = useProductImage(imagePath);
+  const [imageRetry, setImageRetry] = useState(0);
+  const resolved = useProductImage(imagePath, imageRetry);
   const src = image ?? resolved;
   const dialogSpecs = fullSpecs ?? specs;
   const hasSpecs = dialogSpecs.length > 0;
@@ -51,6 +52,11 @@ const ProductCard = ({
               alt={title}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               loading="lazy"
+              onError={() => {
+                if (!imagePath || imageRetry >= 1) return;
+                clearProductImageCache(imagePath);
+                setImageRetry((attempt) => attempt + 1);
+              }}
             />
           ) : (
             <ImageOff className="w-10 h-10 text-muted-foreground/50" />

@@ -2,18 +2,28 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertCircle, ImageOff, Loader2, Package, Plus, Trash2, Upload, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { PRODUCT_BUCKET, toSpecList, useProductImage } from "@/lib/productImages";
+import { clearProductImageCache, PRODUCT_BUCKET, toSpecList, useProductImage } from "@/lib/productImages";
 import { toast } from "@/hooks/use-toast";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Product = Tables<"products">;
 
 const Thumb = ({ path, onRemove }: { path: string; onRemove?: () => void }) => {
-  const url = useProductImage(path);
+  const [imageRetry, setImageRetry] = useState(0);
+  const url = useProductImage(path, imageRetry);
   return (
     <div className="relative w-20 h-20 rounded-2xl overflow-hidden bg-muted flex items-center justify-center">
       {url ? (
-        <img src={url} alt="" className="w-full h-full object-cover" />
+        <img
+          src={url}
+          alt=""
+          className="w-full h-full object-cover"
+          onError={() => {
+            if (!path || imageRetry >= 1) return;
+            clearProductImageCache(path);
+            setImageRetry((attempt) => attempt + 1);
+          }}
+        />
       ) : (
         <ImageOff className="w-5 h-5 text-muted-foreground/60" />
       )}
