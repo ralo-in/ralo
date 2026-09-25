@@ -231,17 +231,57 @@ const AdminProducts = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-display font-semibold mb-2">Images</label>
+              <label className="block text-sm font-display font-semibold mb-1">Images</label>
+              <p className="text-xs text-muted-foreground mb-2">Drag photos to change their order. The first photo is the cover.</p>
               <div className="flex flex-wrap gap-3 items-center">
-                {form.product_images.map((path) => (
-                  <Thumb
-                    key={path}
-                    path={path}
-                    onRemove={() =>
-                      setForm((f) => ({ ...f, product_images: f.product_images.filter((p) => p !== path) }))
-                    }
-                  />
-                ))}
+                {form.product_images.map((path, idx) => {
+                  const move = (to: number) =>
+                    setForm((f) => {
+                      if (to < 0 || to >= f.product_images.length) return f;
+                      const arr = [...f.product_images];
+                      const [it] = arr.splice(idx, 1);
+                      arr.splice(to, 0, it);
+                      return { ...f, product_images: arr };
+                    });
+                  return (
+                    <div
+                      key={path}
+                      draggable
+                      onDragStart={(e) => {
+                        e.dataTransfer.setData("text/plain", String(idx));
+                        e.dataTransfer.effectAllowed = "move";
+                      }}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        const from = Number(e.dataTransfer.getData("text/plain"));
+                        if (Number.isNaN(from) || from === idx) return;
+                        setForm((f) => {
+                          const arr = [...f.product_images];
+                          const [it] = arr.splice(from, 1);
+                          arr.splice(idx, 0, it);
+                          return { ...f, product_images: arr };
+                        });
+                      }}
+                      className="relative cursor-grab active:cursor-grabbing rounded-2xl ring-primary/0 hover:ring-2 hover:ring-primary/40"
+                    >
+                      <Thumb
+                        path={path}
+                        onRemove={() =>
+                          setForm((f) => ({ ...f, product_images: f.product_images.filter((p) => p !== path) }))
+                        }
+                      />
+                      {idx === 0 && (
+                        <span className="absolute bottom-1 left-1 text-[10px] font-semibold px-1.5 rounded bg-primary text-primary-foreground">Cover</span>
+                      )}
+                      <div className="flex justify-between mt-1">
+                        <button type="button" aria-label="Move left" disabled={idx === 0} onClick={() => move(idx - 1)} className="text-xs px-1.5 rounded bg-muted disabled:opacity-30">‹</button>
+                        <span className="text-[10px] text-muted-foreground">{idx + 1}</span>
+                        <button type="button" aria-label="Move right" disabled={idx === form.product_images.length - 1} onClick={() => move(idx + 1)} className="text-xs px-1.5 rounded bg-muted disabled:opacity-30">›</button>
+                      </div>
+                    </div>
+                  );
+                })}
                 <label className="w-20 h-20 rounded-2xl border-2 border-dashed border-border flex items-center justify-center cursor-pointer hover:border-primary">
                   {uploading ? (
                     <Loader2 className="w-5 h-5 animate-spin text-primary" />
