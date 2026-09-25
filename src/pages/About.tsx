@@ -5,25 +5,27 @@ import droneImg from "@/assets/drone-spraying.jpg";
 import solarImg from "@/assets/solar-irrigation.jpg";
 
 const milestones = [
-  { year: "2012", title: "Founded in Hyderabad", titleTe: "హైదరాబాద్‌లో స్థాపించబడింది", desc: "Ralo Agrotech established with a mission to modernize paddy farming in Telangana." },
-  { year: "2014", title: "First 500 Machines Sold", titleTe: "మొదటి 500 యంత్రాలు", desc: "Rapid adoption across Telangana's major paddy growing districts." },
-  { year: "2016", title: "Expansion to Andhra Pradesh", titleTe: "ఆంధ్రప్రదేశ్‌కు విస్తరణ", desc: "Opened Vijayawada branch to serve AP's Krishna and Guntur districts." },
-  { year: "2018", title: "Drone Division Launched", titleTe: "డ్రోన్ విభాగం ప్రారంభం", desc: "Introduced precision agriculture drones for crop spraying and monitoring." },
-  { year: "2020", title: "Solar Irrigation Integration", titleTe: "సోలార్ ఇరిగేషన్ ఏకీకరణ", desc: "Partnered with solar manufacturers for zero-cost irrigation solutions." },
-  { year: "2022", title: "10,000 Machines Milestone", titleTe: "10,000 యంత్రాల మైలురాయి", desc: "Crossed 10,000 successful installations across 4 South Indian states." },
-  { year: "2024", title: "AI-Powered Farming Suite", titleTe: "AI వ్యవసాయ సూట్", desc: "Launched smart farming dashboard with IoT sensors and AI crop advisory." },
+  { id: "ralo-2012", year: "2012", title: "Founded in Hyderabad", titleTe: "హైదరాబాద్‌లో స్థాపించబడింది", desc: "Ralo began its journey with a mission to make reliable agricultural machinery accessible to farmers.", kind: "Ralo milestone" },
+  { id: "industry-2014", year: "2014–15", title: "National Mechanization Mission", titleTe: "జాతీయ వ్యవసాయ యాంత్రీకరణ", desc: "India launched the Sub-Mission on Agricultural Mechanization to improve access to farm machinery, including through custom hiring centres.", kind: "Industry milestone", source: "https://pib.gov.in/Pressreleaseshare.aspx?PRID=1696224" },
+  { id: "ralo-2016", year: "2016", title: "Expanded to Andhra Pradesh", titleTe: "ఆంధ్రప్రదేశ్‌కు విస్తరణ", desc: "Operations expanded beyond Telangana to serve farmers across Andhra Pradesh.", kind: "Ralo milestone" },
+  { id: "industry-2016", year: "2016", title: "Smart Agriculture Research", titleTe: "స్మార్ట్ వ్యవసాయ పరిశోధన", desc: "ICAR–IARI initiated SENSAGRI, a collaborative sensor-based smart agriculture research project involving drone technology.", kind: "Industry milestone", source: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/mar/doc202231124201.pdf" },
+  { id: "ralo-2018", year: "2018", title: "Expanded Operations to Karnataka", titleTe: "కర్ణాటకకు కార్యకలాపాల విస్తరణ", desc: "Ralo extended its machinery and service network into Karnataka.", kind: "Ralo milestone" },
+  { id: "ralo-2020", year: "2020", title: "Expanded Across Central and Western India", titleTe: "మధ్య మరియు పశ్చిమ భారతదేశానికి విస్తరణ", desc: "Operations expanded to Odisha, Madhya Pradesh and Maharashtra.", kind: "Ralo milestone" },
+  { id: "industry-2021", year: "2021", title: "Agricultural Drone Standards", titleTe: "వ్యవసాయ డ్రోన్ ప్రమాణాలు", desc: "The Government of India released standard operating procedures for using drones in pesticide and nutrient application.", kind: "Industry milestone", source: "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1845114" },
+  { id: "industry-2022", year: "2022", title: "Kisan Drones Launched Nationwide", titleTe: "కిసాన్ డ్రోన్ల దేశవ్యాప్త ప్రారంభం", desc: "Kisan Drones launched at 100 locations, supporting crop assessment, land-record digitization and precision spraying.", kind: "Industry milestone", source: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/mar/doc202231124201.pdf" },
+  { id: "ralo-2024", year: "2024", title: "A 10-State Network", titleTe: "10 రాష్ట్రాల నెట్‌వర్క్", desc: "Expansion to Chhattisgarh, Kerala, Tamil Nadu and Uttar Pradesh brought Ralo's reach to 10 states.", kind: "Ralo milestone" },
 ];
 
 const values = [
   { title: "Farmer First", desc: "Every product is designed with direct farmer input and field testing." },
   { title: "Affordable Innovation", desc: "Cutting-edge technology at prices that work for Indian agriculture." },
-  { title: "Government Partnership", desc: "Official vendor for subsidy schemes across 4 states." },
+  { title: "Growing Reach", desc: "Agricultural machinery and support across 10 Indian states." },
   { title: "24/7 Service", desc: "On-ground service teams in every district we operate in." },
 ];
 
 const About = () => {
   return (
-    <div className="min-h-screen pt-20 pb-20 md:pb-0">
+    <div className="min-h-screen pt-20">
       {/* Hero */}
       <section className="py-20 bg-muted/50">
         <div className="container">
@@ -33,7 +35,7 @@ const About = () => {
               Revolutionizing Paddy Farming Since 2012
             </h1>
             <p className="text-lg text-muted-foreground mt-4 font-body leading-relaxed">
-              From a small workshop in Hyderabad to South India's most trusted agrotech brand. We build machines that work as hard as the farmers who use them.
+              From Hyderabad to a growing network across 10 states, we build machines that work as hard as the farmers who use them.
             </p>
             <p className="text-base text-muted-foreground font-telugu mt-2">
               2012 నుండి వరి సాగులో విప్లవం
@@ -86,7 +88,7 @@ const About = () => {
             <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-primary/20 -translate-x-1/2" />
             {milestones.map((m, i) => (
               <motion.div
-                key={m.year}
+                 key={m.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -95,10 +97,18 @@ const About = () => {
               >
                 <div className={`md:flex items-start gap-8 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                   <div className={`md:w-1/2 ${i % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                    <span className="text-2xl font-display font-extrabold text-primary">{m.year}</span>
+                    <div className={`flex items-center gap-2 ${i % 2 === 0 ? "md:justify-end" : "md:justify-start"}`}>
+                      <span className="text-2xl font-display font-extrabold text-primary">{m.year}</span>
+                      <span className="rounded-full border border-border bg-background px-2 py-0.5 text-[10px] font-semibold uppercase text-muted-foreground">{m.kind}</span>
+                    </div>
                     <h3 className="font-display font-bold text-foreground mt-1">{m.title}</h3>
                     <p className="text-xs text-muted-foreground font-telugu">{m.titleTe}</p>
                     <p className="text-sm text-muted-foreground font-body mt-2">{m.desc}</p>
+                    {m.source && (
+                      <a href={m.source} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-xs font-semibold text-primary hover:underline">
+                        Government source
+                      </a>
+                    )}
                   </div>
                   <div className="hidden md:block md:w-1/2" />
                 </div>

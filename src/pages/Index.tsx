@@ -15,13 +15,13 @@ const trustItems = [
   "24/7 Service Support",
   "Govt. Approved Vendor",
   "MSME Registered",
-  "4 States Covered",
+  "10 States Covered",
   "50+ Dealers Network",
 ];
 
 const stats = [
   { value: 10000, suffix: "+", label: "Machines Sold", labelTe: "యంత్రాలు అమ్మబడ్డాయి" },
-  { value: 4, suffix: "", label: "States Covered", labelTe: "రాష్ట్రాలు" },
+  { value: 10, suffix: "", label: "States Covered", labelTe: "రాష్ట్రాలు" },
   { value: 50, suffix: "+", label: "Dealer Partners", labelTe: "డీలర్ భాగస్వాములు" },
   { value: 98, suffix: "%", label: "Customer Satisfaction", labelTe: "కస్టమర్ సంతృప్తి" },
 ];
@@ -125,9 +125,9 @@ const StatItem = ({ stat }: { stat: (typeof stats)[0] }) => {
 
 const Index = () => {
   return (
-    <div className="min-h-screen pb-20 md:pb-0">
+    <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative min-h-[45vh] flex items-center overflow-hidden">
+      <section className="relative h-[15rem] sm:h-[17rem] lg:h-[19rem] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={heroBanner}
@@ -136,35 +136,34 @@ const Index = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
         </div>
-        <div className="container relative z-10 py-16 md:py-20">
+        <div className="container relative z-10 py-6 md:py-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
             className="max-w-2xl"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/20 text-primary-foreground text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-sm border border-primary-foreground/10">
+            <span className="inline-block px-3 py-1 rounded-full bg-primary/20 text-primary-foreground text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2 sm:mb-3 backdrop-blur-sm border border-primary-foreground/10">
               #1 Agrotech in South India
             </span>
-            <h1 className="text-4xl md:text-6xl font-display font-extrabold text-primary-foreground leading-[1.1] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold text-primary-foreground leading-tight tracking-tight">
               The Future of Paddy is Here.
             </h1>
-            <p className="text-xl md:text-2xl font-telugu text-primary-foreground/80 mt-3">వరి సాగులో నవశకం.</p>
-            <p className="text-lg text-primary-foreground/70 mt-6 font-body max-w-lg leading-relaxed">
-              10,000+ machines sold because they don't stop working. Neither do we. Empowering farmers across 10+
-              states.
+            <p className="text-sm sm:text-base font-telugu text-primary-foreground/80 mt-1">వరి సాగులో నవశకం.</p>
+            <p className="hidden sm:block text-sm text-primary-foreground/70 mt-2 font-body max-w-lg leading-relaxed">
+              10,000+ machines sold. Empowering farmers across 10 states.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 mt-8">
+            <div className="flex flex-row flex-wrap gap-2 sm:gap-3 mt-3 sm:mt-4">
               <Link
                 to="/products"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-primary text-primary-foreground font-display font-bold text-base btn-mechanical hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-display font-bold text-xs sm:text-sm btn-mechanical hover:bg-primary/90 transition-colors"
               >
                 Explore Products
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-primary-foreground/10 text-primary-foreground font-display font-bold text-base btn-mechanical backdrop-blur-sm border border-primary-foreground/20 hover:bg-primary-foreground/20 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary-foreground/10 text-primary-foreground font-display font-bold text-xs sm:text-sm btn-mechanical backdrop-blur-sm border border-primary-foreground/20 hover:bg-primary-foreground/20 transition-colors"
               >
                 Check Subsidy Eligibility
                 <ChevronRight className="w-5 h-5" />
