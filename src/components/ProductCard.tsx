@@ -76,7 +76,7 @@ const ProductCard = ({
 
         <h3 className="text-sm sm:text-lg font-bold font-display text-foreground leading-snug line-clamp-2 break-words">{title}</h3>
         {titleTelugu && <p className="text-xs text-muted-foreground font-telugu">{titleTelugu}</p>}
-        <p className="text-muted-foreground text-xs sm:text-sm mt-1 sm:mt-2 font-body leading-relaxed line-clamp-2 sm:line-clamp-3">{description}</p>
+        <p className="text-muted-foreground text-xs sm:text-sm mt-1 sm:mt-2 font-body leading-relaxed line-clamp-2 sm:line-clamp-3 flex-1">{description}</p>
 
         <div className="hidden sm:flex flex-wrap gap-1.5 mt-3">
           {specs.slice(0, 4).map((spec, i) => (
@@ -89,8 +89,7 @@ const ProductCard = ({
         <button
           onClick={() => setOpen(true)}
           title={hasSpecs ? "View full specifications" : "No specifications available"}
-          className="w-full mt-auto pt-0 translate-y-0 sm:mt-auto py-2 sm:py-3 bg-primary text-primary-foreground rounded-xl sm:rounded-2xl font-semibold font-display text-xs sm:text-sm btn-mechanical hover:bg-primary/90 transition-colors"
-          style={{ marginTop: "auto" }}
+          className="w-full mt-4 sm:mt-5 py-2 sm:py-3 bg-primary text-primary-foreground rounded-xl sm:rounded-2xl font-semibold font-display text-xs sm:text-sm btn-mechanical hover:bg-primary/90 transition-colors"
         >
           View Details
         </button>
