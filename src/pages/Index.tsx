@@ -84,6 +84,7 @@ function HomeProductGrid() {
         <ProductCard
           key={p.id}
           imagePath={p.product_images?.[0] ?? null}
+          imagePaths={p.product_images ?? []}
           title={p.product_name}
           description={p.product_disc}
           specs={toSpecList(p.specifications)}

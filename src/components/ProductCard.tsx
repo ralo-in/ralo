@@ -9,6 +9,8 @@ interface ProductCardProps {
   image?: string;
   /** Storage object path or URL stored in the database */
   imagePath?: string | null;
+  /** All product images shown in the details gallery */
+  imagePaths?: string[];
   title: string;
   titleTelugu?: string;
   description: string;
@@ -23,6 +25,7 @@ interface ProductCardProps {
 const ProductCard = ({
   image,
   imagePath,
+  imagePaths,
   title,
   titleTelugu,
   description,
@@ -45,7 +48,10 @@ const ProductCard = ({
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
         className="bg-card p-3 sm:p-5 rounded-2xl sm:rounded-3xl border border-border shadow-card hover:border-primary hover:shadow-elevated transition-all duration-250 group flex flex-col h-full min-w-0"
       >
-        <div className="aspect-square bg-muted rounded-xl sm:rounded-2xl mb-3 sm:mb-4 overflow-hidden flex items-center justify-center">
+        <div
+          onClick={() => setOpen(true)}
+          className="aspect-square bg-muted rounded-xl sm:rounded-2xl mb-3 sm:mb-4 overflow-hidden flex items-center justify-center cursor-pointer"
+        >
           {src ? (
             <img
               src={src}
@@ -101,6 +107,8 @@ const ProductCard = ({
         name={title}
         description={description}
         specs={dialogSpecs}
+        imagePaths={imagePaths ?? (imagePath ? [imagePath] : [])}
+        image={image}
       />
     </>
   );

@@ -110,6 +110,7 @@ const Products = () => {
                   <ProductCard
                     key={product.id}
                     imagePath={product.product_images?.[0] ?? null}
+                    imagePaths={product.product_images ?? []}
                     title={product.product_name}
                     description={product.product_disc}
                     specs={toSpecList(product.specifications)}
