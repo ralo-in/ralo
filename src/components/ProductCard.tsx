@@ -43,9 +43,9 @@ const ProductCard = ({
       <motion.div
         whileHover={{ y: -8 }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="bg-card p-5 rounded-3xl border border-border shadow-card hover:border-primary hover:shadow-elevated transition-all duration-250 group flex flex-col"
+        className="bg-card p-3 sm:p-5 rounded-2xl sm:rounded-3xl border border-border shadow-card hover:border-primary hover:shadow-elevated transition-all duration-250 group flex flex-col h-full min-w-0"
       >
-        <div className="aspect-square bg-muted rounded-2xl mb-4 overflow-hidden flex items-center justify-center">
+        <div className="aspect-square bg-muted rounded-xl sm:rounded-2xl mb-3 sm:mb-4 overflow-hidden flex items-center justify-center">
           {src ? (
             <img
               src={src}
@@ -63,22 +63,22 @@ const ProductCard = ({
           )}
         </div>
 
-        <div className="flex items-center gap-2 mb-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2">
           {category && (
-            <span className="text-[10px] font-bold uppercase tracking-widest text-primary font-display">{category}</span>
+            <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-primary font-display truncate">{category}</span>
           )}
           {subsidyEligible && (
-            <span className="bg-accent text-accent-foreground px-3 py-0.5 rounded-full text-[10px] font-black uppercase">
-              Subsidy Available
+            <span className="bg-accent text-accent-foreground px-2 sm:px-3 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase">
+              Subsidy
             </span>
           )}
         </div>
 
-        <h3 className="text-lg font-bold font-display text-foreground">{title}</h3>
+        <h3 className="text-sm sm:text-lg font-bold font-display text-foreground leading-snug line-clamp-2 break-words">{title}</h3>
         {titleTelugu && <p className="text-xs text-muted-foreground font-telugu">{titleTelugu}</p>}
-        <p className="text-muted-foreground text-sm mt-2 font-body leading-relaxed line-clamp-3">{description}</p>
+        <p className="text-muted-foreground text-xs sm:text-sm mt-1 sm:mt-2 font-body leading-relaxed line-clamp-2 sm:line-clamp-3 flex-1">{description}</p>
 
-        <div className="flex flex-wrap gap-1.5 mt-3">
+        <div className="hidden sm:flex flex-wrap gap-1.5 mt-3">
           {specs.slice(0, 4).map((spec, i) => (
             <span key={`${spec}-${i}`} className="text-[11px] px-2 py-1 rounded-2xl bg-muted text-muted-foreground font-body">
               {spec}
@@ -89,9 +89,9 @@ const ProductCard = ({
         <button
           onClick={() => setOpen(true)}
           title={hasSpecs ? "View full specifications" : "No specifications available"}
-          className="w-full mt-5 py-3 bg-primary text-primary-foreground rounded-2xl font-semibold font-display text-sm btn-mechanical hover:bg-primary/90 transition-colors"
+          className="w-full mt-4 sm:mt-5 py-2 sm:py-3 bg-primary text-primary-foreground rounded-xl sm:rounded-2xl font-semibold font-display text-xs sm:text-sm btn-mechanical hover:bg-primary/90 transition-colors"
         >
-          View Specifications
+          View Details
         </button>
       </motion.div>
 

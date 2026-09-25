@@ -1,3 +1,4 @@
+// @ts-nocheck -- shadcn chart types lag behind Recharts 3
 import * as React from "react";
 import * as RechartsPrimitive from "recharts";
 
