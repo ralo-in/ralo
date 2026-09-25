@@ -7,6 +7,7 @@ import heroImg from "@/assets/hero-transplanter.jpg";
 import { supabase } from "@/integrations/supabase/client";
 import { toSpecList } from "@/lib/productImages";
 import type { Tables } from "@/integrations/supabase/types";
+import { testimonials } from "@/data/testimonials";
 
 const trustItems = [
   "10,000+ Machines Sold",
@@ -22,27 +23,6 @@ const stats = [
   { value: 4, suffix: "", label: "States Covered", labelTe: "రాష్ట్రాలు" },
   { value: 50, suffix: "+", label: "Dealer Partners", labelTe: "డీలర్ భాగస్వాములు" },
   { value: 98, suffix: "%", label: "Customer Satisfaction", labelTe: "కస్టమర్ సంతృప్తి" },
-];
-
-const testimonials = [
-  {
-    name: "Ramesh Reddy",
-    location: "Warangal, Telangana",
-    text: "The Ralo transplanter saved me 30% on labor costs. Best investment for my 5-acre paddy farm.",
-    rating: 5,
-  },
-  {
-    name: "Suresh Kumar",
-    location: "Guntur, Andhra Pradesh",
-    text: "Ralo's drone spraying service covered my entire farm in 2 hours. Incredible efficiency and support.",
-    rating: 5,
-  },
-  {
-    name: "Lakshmi Devi",
-    location: "Mysore, Karnataka",
-    text: "The solar irrigation system has eliminated my electricity bills. Ralo's team guided me through the subsidy process.",
-    rating: 5,
-  },
 ];
 
 type Product = Tables<"products">;

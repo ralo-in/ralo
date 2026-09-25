@@ -25,6 +25,7 @@ const enquirySchema = z.object({
     .trim()
     .max(254)
     .refine((v) => v === "" || /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(v), "Invalid email address"),
+  place: z.string().trim().max(200, "Place is too long"),
   message: z.string().trim().max(1800, "Message is too long"),
 });
 
@@ -127,7 +128,7 @@ export function ImageGallery({ paths, fallback, name }: { paths: string[]; fallb
 }
 
 export function EnquiryForm({ productName }: { productName: string }) {
-  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", place: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
@@ -148,11 +149,12 @@ export function EnquiryForm({ productName }: { productName: string }) {
     }
     setErrors({});
     setStatus("sending");
-    const { name, phone, email, message } = parsed.data;
+    const { name, phone, email, place, message } = parsed.data;
     const { error } = await supabase.from("contacts").insert({
       name,
       phone_number: phone,
       email: email || null,
+      location: place || null,
       inquiry_type: "product",
       message: `[${productName}] ${message || "Enquiry about this product"}`.slice(0, 2000),
     });
@@ -192,6 +194,10 @@ export function EnquiryForm({ productName }: { productName: string }) {
       <div>
         <input className={input} placeholder="Email (optional)" type="email" value={form.email} onChange={set("email")} maxLength={254} />
         {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
+      </div>
+      <div>
+        <input className={input} placeholder="Place (optional)" value={form.place} onChange={set("place")} maxLength={200} />
+        {errors.place && <p className="text-xs text-destructive mt-1">{errors.place}</p>}
       </div>
       <div>
         <textarea className={input} rows={3} placeholder="Message (optional)" value={form.message} onChange={set("message")} maxLength={1800} />
