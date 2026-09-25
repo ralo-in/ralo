@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronRight, Star, Quote } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
-import heroBanner from "@/assets/ralo-hero-banner.png.asset.json";
+import heroBanner from "@/assets/ralo-hero-banner.jpg";
 import { supabase } from "@/integrations/supabase/client";
 import { toSpecList } from "@/lib/productImages";
 import { sortByProductPriority } from "@/lib/productSort";
