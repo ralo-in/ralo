@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronRight, Star, Quote } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
-import heroImg from "@/assets/hero-transplanter.jpg";
+import heroBanner from "@/assets/ralo-hero-banner.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { toSpecList } from "@/lib/productImages";
 import { sortByProductPriority } from "@/lib/productSort";
@@ -127,16 +127,16 @@ const Index = () => {
   return (
     <div className="min-h-screen pb-20 md:pb-0">
       {/* Hero */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+      <section className="relative min-h-[45vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src={heroImg}
-            alt="Ralo paddy transplanter in green Telangana paddy field"
-            className="w-full h-full object-cover"
+            src={heroBanner.url}
+            alt="Ralo rice transplanters in a green paddy field at sunrise"
+            className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
         </div>
-        <div className="container relative z-10 py-32 md:py-40">
+        <div className="container relative z-10 py-16 md:py-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
