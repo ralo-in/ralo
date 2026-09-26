@@ -288,7 +288,7 @@ const Index = () => {
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/917207284429"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl border-2 border-primary-foreground/30 text-primary-foreground font-display font-bold btn-mechanical hover:bg-primary-foreground/10 transition-colors"
