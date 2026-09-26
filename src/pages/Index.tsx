@@ -156,7 +156,7 @@ const Index = () => {
             className="max-w-2xl"
           >
             <span className="inline-block px-3 py-1 rounded-full bg-primary/20 text-primary-foreground text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2 sm:mb-3 backdrop-blur-sm border border-primary-foreground/10">
-              #1 Agrotech in South India
+              #1 Agrotech in India
             </span>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold text-primary-foreground leading-tight tracking-tight">
               The Future of Paddy is Here.
