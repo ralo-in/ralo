@@ -139,7 +139,7 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative mt-20 md:mt-24 h-[15rem] sm:h-[17rem] lg:h-[19rem] flex items-center overflow-hidden">
+      <section className="relative mt-24 md:mt-28 h-[15rem] sm:h-[17rem] lg:h-[19rem] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={heroBanner}
