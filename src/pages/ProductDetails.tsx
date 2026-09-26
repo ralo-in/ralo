@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toSpecList, useProductImage } from "@/lib/productImages";
 import EnquiryDialog, { ImageGallery } from "@/components/EnquiryDialog";
 import { Button } from "@/components/ui/button";
-import { testimonials } from "@/data/testimonials";
+import { allTestimonials as testimonials } from "@/data/testimonials";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Product = Tables<"products">;
@@ -146,7 +146,7 @@ const ProductDetails = () => {
             <section className="mt-14 pt-12 border-t border-border">
               <div className="text-center mb-8">
                 <span className="text-xs font-bold uppercase tracking-widest text-primary font-display">Customer Reviews</span>
-                <h2 className="text-2xl md:text-3xl font-display font-extrabold text-foreground mt-2">Trusted by Farmers Across South India</h2>
+                <h2 className="text-2xl md:text-3xl font-display font-extrabold text-foreground mt-2">Trusted by Farmers Across India</h2>
               </div>
               <div className="grid md:grid-cols-3 gap-5">
                 {testimonials.map((review) => (
