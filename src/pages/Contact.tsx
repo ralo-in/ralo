@@ -285,19 +285,16 @@ const Contact = () => {
                 <h3 className="font-display font-bold text-foreground mb-4">Our Showrooms</h3>
                 <div className="space-y-3">
                   {showrooms.map((s) => (
-                    <div key={s.city} className="flex items-start gap-3">
-                      <MapPin className="w-4 h-4 text-primary mt-1 shrink-0" />
-                      <div>
-                        <p className="text-sm font-display font-semibold text-foreground">
-                          {s.city}
-                          {s.type === "HQ" && (
-                            <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-bold">
-                              HQ
-                            </span>
-                          )}
-                        </p>
-                        <p className="text-xs text-muted-foreground font-body">{s.state} State Capital Office</p>
-                      </div>
+                    <div key={s.city} className="flex items-center gap-3">
+                      <MapPin className="w-4 h-4 text-primary shrink-0" />
+                      <p className="text-sm font-display font-semibold text-foreground">
+                        {s.city}
+                        {s.type === "HQ" && (
+                          <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-bold">
+                            HQ
+                          </span>
+                        )}
+                      </p>
                     </div>
                   ))}
                 </div>
