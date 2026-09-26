@@ -16,8 +16,14 @@ const Contact = () => {
   const productName = params.get("product");
 
   const [formData, setFormData] = useState({
-    name: "", phone: "", email: "", location: "", inquiry: productName ? "product" : "general",
-    message: productName ? `I am interested in the ${productName}. Please call me back with price and subsidy details.` : "",
+    name: "",
+    phone: "",
+    email: "",
+    location: "",
+    inquiry: productName ? "product" : "general",
+    message: productName
+      ? `I am interested in the ${productName}. Please call me back with price and subsidy details.`
+      : "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -72,9 +78,7 @@ const Contact = () => {
           <h1 className="text-4xl md:text-5xl font-display font-extrabold text-foreground mt-3">
             Let's Talk Agriculture
           </h1>
-          <p className="text-lg text-muted-foreground font-body mt-3">
-            మీ వ్యవసాయ అవసరాల గురించి మాట్లాడండి
-          </p>
+          <p className="text-lg text-muted-foreground font-body mt-3">మీ వ్యవసాయ అవసరాల గురించి మాట్లాడండి</p>
         </div>
       </section>
 
@@ -95,7 +99,9 @@ const Contact = () => {
                       <Send className="w-8 h-8 text-accent" />
                     </div>
                     <h3 className="font-display font-bold text-lg text-foreground">Message Sent!</h3>
-                    <p className="text-muted-foreground font-body text-sm mt-2">Our team will contact you within 24 hours.</p>
+                    <p className="text-muted-foreground font-body text-sm mt-2">
+                      Our team will contact you within 24 hours.
+                    </p>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
@@ -182,7 +188,9 @@ const Contact = () => {
                       />
                     </div>
                     {formError && (
-                      <p className="text-sm font-body text-destructive bg-destructive/10 rounded-2xl px-4 py-3">{formError}</p>
+                      <p className="text-sm font-body text-destructive bg-destructive/10 rounded-2xl px-4 py-3">
+                        {formError}
+                      </p>
                     )}
                     <button
                       type="submit"
@@ -203,7 +211,10 @@ const Contact = () => {
               <div className="bg-card rounded-3xl border border-border p-6 shadow-card">
                 <h3 className="font-display font-bold text-foreground mb-4">Quick Contact</h3>
                 <div className="space-y-4">
-                  <a href="tel:+919876543210" className="flex items-center gap-3 text-foreground hover:text-primary transition-colors">
+                  <a
+                    href="tel:+919876543210"
+                    className="flex items-center gap-3 text-foreground hover:text-primary transition-colors"
+                  >
                     <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center">
                       <Phone className="w-5 h-5 text-primary" />
                     </div>
@@ -212,7 +223,10 @@ const Contact = () => {
                       <p className="text-xs text-muted-foreground font-body">Sales & Inquiries</p>
                     </div>
                   </a>
-                  <a href="https://wa.me/919876543210" className="flex items-center gap-3 text-foreground hover:text-accent transition-colors">
+                  <a
+                    href="https://wa.me/919876543210"
+                    className="flex items-center gap-3 text-foreground hover:text-accent transition-colors"
+                  >
                     <div className="w-10 h-10 rounded-2xl bg-accent/10 flex items-center justify-center">
                       <MessageCircle className="w-5 h-5 text-accent" />
                     </div>
@@ -221,12 +235,15 @@ const Contact = () => {
                       <p className="text-xs text-muted-foreground font-body">Fastest response</p>
                     </div>
                   </a>
-                  <a href="mailto:info@raloagrotech.com" className="flex items-center gap-3 text-foreground hover:text-primary transition-colors">
+                  <a
+                    href="mailto:info@raloagrotech.com"
+                    className="flex items-center gap-3 text-foreground hover:text-primary transition-colors"
+                  >
                     <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center">
                       <Mail className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold font-display">info@raloagrotech.com</p>
+                      <p className="text-sm font-semibold font-display">raloagrogenetics@gmail.com</p>
                       <p className="text-xs text-muted-foreground font-body">Email us anytime</p>
                     </div>
                   </a>
@@ -249,11 +266,10 @@ const Contact = () => {
                   <h3 className="font-display font-bold text-foreground">Subsidy Desk</h3>
                 </div>
                 <p className="text-sm text-muted-foreground font-body leading-relaxed">
-                  Need help with government subsidy applications? Our dedicated team assists with documentation for NABARD, PM-KUSUM, and state-level schemes.
+                  Need help with government subsidy applications? Our dedicated team assists with documentation for
+                  NABARD, PM-KUSUM, and state-level schemes.
                 </p>
-                <p className="text-xs text-muted-foreground font-telugu mt-2">
-                  సబ్సిడీ దరఖాస్తులకు సహాయం అవసరమా?
-                </p>
+                <p className="text-xs text-muted-foreground font-telugu mt-2">సబ్సిడీ దరఖాస్తులకు సహాయం అవసరమా?</p>
                 <a
                   href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20help%20with%20subsidy%20application"
                   className="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-2xl bg-primary text-primary-foreground text-sm font-display font-semibold btn-mechanical"
@@ -274,7 +290,9 @@ const Contact = () => {
                         <p className="text-sm font-display font-semibold text-foreground">
                           {s.city}
                           {s.type === "HQ" && (
-                            <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-bold">HQ</span>
+                            <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-bold">
+                              HQ
+                            </span>
                           )}
                         </p>
                         <p className="text-xs text-muted-foreground font-body">{s.address}</p>
