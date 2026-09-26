@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ChevronRight, Star, Quote } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import heroBanner from "@/assets/ralo-hero-banner.jpg";
+import statesMap from "@/assets/states-map.jpg";
 import { supabase } from "@/integrations/supabase/client";
 import { toSpecList } from "@/lib/productImages";
 import { sortByProductPriority } from "@/lib/productSort";
@@ -21,7 +22,7 @@ const trustItems = [
 
 const stats = [
   { value: 10000, suffix: "+", label: "Machines Sold", labelTe: "యంత్రాలు అమ్మబడ్డాయి" },
-  { value: 10, suffix: "", label: "States Covered", labelTe: "రాష్ట్రాలు" },
+  { map: true, label: "States Covered", labelTe: "రాష్ట్రాలు" },
   { value: 50, suffix: "+", label: "Dealer Partners", labelTe: "డీలర్ భాగస్వాములు" },
   { value: 98, suffix: "%", label: "Customer Satisfaction", labelTe: "కస్టమర్ సంతృప్తి" },
 ];
@@ -109,14 +110,25 @@ function useCountUp(target: number, duration = 2000) {
   return { count, ref };
 }
 
-const StatItem = ({ stat }: { stat: (typeof stats)[0] }) => {
-  const { count, ref } = useCountUp(stat.value);
+const StatItem = ({ stat }: { stat: (typeof stats)[number] }) => {
+  const { count, ref } = useCountUp(stat.value ?? 0);
   return (
     <div ref={ref} className="text-center">
-      <div className="text-4xl md:text-5xl font-display font-extrabold text-primary tabular-nums">
-        {count.toLocaleString()}
-        {stat.suffix}
-      </div>
+      {stat.map ? (
+        <div className="flex justify-center">
+          <img
+            src={statesMap}
+            alt="Map of India highlighting the 10 states Ralo serves"
+            className="h-36 md:h-44 w-auto object-contain"
+            loading="lazy"
+          />
+        </div>
+      ) : (
+        <div className="text-4xl md:text-5xl font-display font-extrabold text-primary tabular-nums">
+          {count.toLocaleString()}
+          {stat.suffix}
+        </div>
+      )}
       <p className="text-sm font-semibold text-foreground mt-2 font-display">{stat.label}</p>
       <p className="text-xs text-muted-foreground font-telugu">{stat.labelTe}</p>
     </div>
