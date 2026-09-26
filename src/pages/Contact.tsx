@@ -1,15 +1,9 @@
+import { Phone, Mail, MapPin, MessageCircle, Send, Clock, FileText, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, MessageCircle, Send, Clock, FileText, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-
-const showrooms = [
-  { city: "Hyderabad", address: "Miyapur, Hyderabad, Telangana", type: "HQ" },
-  { city: "Vijayawada", address: "Auto Nagar, Vijayawada, AP", type: "Branch" },
-  { city: "Bangalore", address: "Peenya Industrial Area, Bangalore, KA", type: "Branch" },
-  { city: "Chennai", address: "Ambattur Industrial Estate, Chennai, TN", type: "Branch" },
-];
+import { regionalContacts, telHref, whatsappHref, showrooms } from "@/lib/contact";
 
 const Contact = () => {
   const [params] = useSearchParams();
@@ -129,7 +123,7 @@ const Contact = () => {
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           className="w-full px-4 py-3 rounded-2xl border border-input bg-background text-foreground font-body text-sm focus:ring-2 focus:ring-ring focus:border-primary outline-none transition-all"
-                          placeholder="+91 98765 43210"
+                          placeholder="+91 97015 24429"
                         />
                       </div>
                     </div>
@@ -211,27 +205,32 @@ const Contact = () => {
               <div className="bg-card rounded-3xl border border-border p-6 shadow-card">
                 <h3 className="font-display font-bold text-foreground mb-4">Quick Contact</h3>
                 <div className="space-y-4">
+                  {regionalContacts.map((c) => (
+                    <a
+                      key={c.phone}
+                      href={telHref(c.phone)}
+                      className="flex items-center gap-3 text-foreground hover:text-primary transition-colors"
+                    >
+                      <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                        <Phone className="w-5 h-5 text-primary" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold font-display">+91 {c.phone}</p>
+                        <p className="text-xs text-muted-foreground font-body">{c.states}</p>
+                      </div>
+                    </a>
+                  ))}
                   <a
-                    href="tel:+919876543210"
-                    className="flex items-center gap-3 text-foreground hover:text-primary transition-colors"
-                  >
-                    <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center">
-                      <Phone className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold font-display">+91 98765 43210</p>
-                      <p className="text-xs text-muted-foreground font-body">Sales & Inquiries</p>
-                    </div>
-                  </a>
-                  <a
-                    href="https://wa.me/919876543210"
+                    href={whatsappHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-3 text-foreground hover:text-accent transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-2xl bg-accent/10 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-2xl bg-accent/10 flex items-center justify-center shrink-0">
                       <MessageCircle className="w-5 h-5 text-accent" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold font-display">WhatsApp</p>
+                      <p className="text-sm font-semibold font-display">WhatsApp · +91 72072 84429</p>
                       <p className="text-xs text-muted-foreground font-body">Fastest response</p>
                     </div>
                   </a>
@@ -239,7 +238,7 @@ const Contact = () => {
                     href="mailto:info@raloagrotech.com"
                     className="flex items-center gap-3 text-foreground hover:text-primary transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
                       <Mail className="w-5 h-5 text-primary" />
                     </div>
                     <div>
@@ -248,7 +247,7 @@ const Contact = () => {
                     </div>
                   </a>
                   <div className="flex items-center gap-3 text-foreground">
-                    <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
                       <Clock className="w-5 h-5 text-primary" />
                     </div>
                     <div>
@@ -271,7 +270,9 @@ const Contact = () => {
                 </p>
                 <p className="text-xs text-muted-foreground font-telugu mt-2">సబ్సిడీ దరఖాస్తులకు సహాయం అవసరమా?</p>
                 <a
-                  href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20help%20with%20subsidy%20application"
+                  href={whatsappHref("Hi, I need help with subsidy application")}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-2xl bg-primary text-primary-foreground text-sm font-display font-semibold btn-mechanical"
                 >
                   <MessageCircle className="w-4 h-4" />
@@ -295,7 +296,7 @@ const Contact = () => {
                             </span>
                           )}
                         </p>
-                        <p className="text-xs text-muted-foreground font-body">{s.address}</p>
+                        <p className="text-xs text-muted-foreground font-body">{s.state} State Capital Office</p>
                       </div>
                     </div>
                   ))}
