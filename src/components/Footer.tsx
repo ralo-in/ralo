@@ -57,9 +57,9 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-bold text-sm uppercase tracking-widest mb-4 opacity-50">Contact</h4>
             <div className="flex flex-col gap-3">
-              <a href="tel:+919876543210" className="flex items-center gap-2 text-sm opacity-70 hover:opacity-100 transition-opacity">
+              <a href="tel:+919701524429" className="flex items-center gap-2 text-sm opacity-70 hover:opacity-100 transition-opacity">
                 <Phone className="w-4 h-4" />
-                +91 98765 43210
+                +91 97015 24429
               </a>
               <a href="mailto:info@raloagrotech.com" className="flex items-center gap-2 text-sm opacity-70 hover:opacity-100 transition-opacity">
                 <Mail className="w-4 h-4" />
