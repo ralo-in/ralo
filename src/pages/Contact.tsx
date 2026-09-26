@@ -215,7 +215,7 @@ const Contact = () => {
                         <Phone className="w-5 h-5 text-primary" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold font-display">+91 {c.phone}</p>
+                        <p className="text-sm font-semibold font-display">+91 {c.phone.slice(0, 5)} {c.phone.slice(5)}</p>
                         <p className="text-xs text-muted-foreground font-body">{c.states}</p>
                       </div>
                     </a>
