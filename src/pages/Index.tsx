@@ -110,14 +110,25 @@ function useCountUp(target: number, duration = 2000) {
   return { count, ref };
 }
 
-const StatItem = ({ stat }: { stat: (typeof stats)[0] }) => {
-  const { count, ref } = useCountUp(stat.value);
+const StatItem = ({ stat }: { stat: (typeof stats)[number] }) => {
+  const { count, ref } = useCountUp(stat.value ?? 0);
   return (
     <div ref={ref} className="text-center">
-      <div className="text-4xl md:text-5xl font-display font-extrabold text-primary tabular-nums">
-        {count.toLocaleString()}
-        {stat.suffix}
-      </div>
+      {stat.map ? (
+        <div className="flex justify-center">
+          <img
+            src={statesMap}
+            alt="Map of India highlighting the 10 states Ralo serves"
+            className="h-36 md:h-44 w-auto object-contain"
+            loading="lazy"
+          />
+        </div>
+      ) : (
+        <div className="text-4xl md:text-5xl font-display font-extrabold text-primary tabular-nums">
+          {count.toLocaleString()}
+          {stat.suffix}
+        </div>
+      )}
       <p className="text-sm font-semibold text-foreground mt-2 font-display">{stat.label}</p>
       <p className="text-xs text-muted-foreground font-telugu">{stat.labelTe}</p>
     </div>
