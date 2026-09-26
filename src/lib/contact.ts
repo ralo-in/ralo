@@ -13,15 +13,17 @@ export const telHref = (phone: string) => `tel:+91${phone}`;
 export const whatsappHref = (text?: string) =>
   `https://wa.me/91${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
-export const showrooms = [
+export type Showroom = { city: string; state: string; type: "HQ" | "Capital" };
+
+export const showrooms: Showroom[] = [
   { city: "Hyderabad", state: "Telangana", type: "HQ" },
-  { city: "Amaravati", state: "Andhra Pradesh" },
-  { city: "Bengaluru", state: "Karnataka" },
-  { city: "Chennai", state: "Tamil Nadu" },
-  { city: "Mumbai", state: "Maharashtra" },
-  { city: "Thiruvananthapuram", state: "Kerala" },
-  { city: "Bhubaneswar", state: "Odisha" },
-  { city: "Raipur", state: "Chhattisgarh" },
-  { city: "Bhopal", state: "Madhya Pradesh" },
-  { city: "Lucknow", state: "Uttar Pradesh" },
-] as const;
+  { city: "Amaravati", state: "Andhra Pradesh", type: "Capital" },
+  { city: "Bengaluru", state: "Karnataka", type: "Capital" },
+  { city: "Chennai", state: "Tamil Nadu", type: "Capital" },
+  { city: "Mumbai", state: "Maharashtra", type: "Capital" },
+  { city: "Thiruvananthapuram", state: "Kerala", type: "Capital" },
+  { city: "Bhubaneswar", state: "Odisha", type: "Capital" },
+  { city: "Raipur", state: "Chhattisgarh", type: "Capital" },
+  { city: "Bhopal", state: "Madhya Pradesh", type: "Capital" },
+  { city: "Lucknow", state: "Uttar Pradesh", type: "Capital" },
+];
