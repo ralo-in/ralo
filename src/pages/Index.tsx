@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -138,6 +139,7 @@ const StatItem = ({ stat }: { stat: (typeof stats)[number] }) => {
 const Index = () => {
   return (
     <div className="min-h-screen">
+      <Seo title="Ralo Agro Genetics – Paddy Transplanters, Drones & Farm Machines" description="Ralo supplies rice transplanters, agricultural drones, pumps and solar irrigation across 10 Indian states, with 10,000+ machines sold." path="/" />
       {/* Hero */}
       <section className="relative mt-24 md:mt-28 h-[15rem] sm:h-[17rem] lg:h-[19rem] flex items-center overflow-hidden">
         <div className="absolute inset-0">
