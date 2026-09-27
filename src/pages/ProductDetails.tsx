@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, ImageOff, Info, Quote, Send, Star } from "lucide-react";
@@ -62,9 +63,28 @@ const ProductDetails = () => {
 
   const selected = products.find((product) => product.id === id);
   const related = products.filter((product) => product.id !== id);
+  const selectedImage = useProductImage(selected?.product_images?.[0] ?? null);
 
   return (
     <div className="min-h-screen pt-24 pb-24 md:pb-16">
+      {selected && (
+        <Seo
+          title={`${selected.product_name} – Price, Specs & Subsidy | Ralo`}
+          description={(selected.product_disc || `${selected.product_name} by Ralo.`).slice(0, 155)}
+          path={`/products/${selected.id}`}
+          image={selectedImage}
+          jsonLd={{
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: selected.product_name,
+            description: selected.product_disc ?? undefined,
+            category: selected.category ?? undefined,
+            image: selectedImage ?? undefined,
+            brand: { "@type": "Brand", name: "Ralo" },
+            url: `https://www.raloagrogenetics.com/products/${selected.id}`,
+          }}
+        />
+      )}
       <div className="container">
         <Link
           to="/products"

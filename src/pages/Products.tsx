@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { AlertCircle, Filter, Loader2, PackageOpen } from "lucide-react";
@@ -47,6 +48,7 @@ const Products = () => {
 
   return (
     <div className="min-h-screen pt-20 pb-20 md:pb-0">
+      <Seo title="Paddy Transplanters, Drones & Farm Machines | Ralo Products" description="Browse Ralo rice transplanters, agricultural drones, harvesters, pumps and solar irrigation systems with full specs and subsidy eligibility." path="/products" />
       <section className="py-20 bg-muted/50">
         <div className="container text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-primary font-display">Products</span>

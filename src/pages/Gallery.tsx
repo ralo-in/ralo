@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroImg from "@/assets/hero-transplanter.jpg";
@@ -52,6 +53,7 @@ const Gallery = () => {
 
   return (
     <div className="min-h-screen pt-20 pb-20 md:pb-0">
+      <Seo title="Gallery – Ralo Machines in the Field" description="Photos of Ralo transplanters, drones and harvesters at work in paddy fields, farmer demos and expos across India." path="/gallery" />
       <section className="py-20 bg-muted/50">
         <div className="container text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-primary font-display">Gallery</span>

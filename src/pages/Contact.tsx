@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { Phone, Mail, MapPin, MessageCircle, Send, Clock, FileText, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -66,6 +67,7 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen pt-20 pb-20 md:pb-0">
+      <Seo title="Contact Ralo – Showrooms, Phone & WhatsApp Enquiries" description="Call or WhatsApp Ralo, find our showrooms in 10 state capitals, and get help with farm machinery subsidies." path="/contact" />
       <section className="py-20 bg-muted/50">
         <div className="container text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-primary font-display">Contact Us</span>

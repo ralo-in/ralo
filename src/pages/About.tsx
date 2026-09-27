@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import heroImg from "@/assets/hero-transplanter.jpg";
@@ -26,6 +27,7 @@ const values = [
 const About = () => {
   return (
     <div className="min-h-screen pt-20">
+      <Seo title="About Ralo – Our Story & Expansion Across 10 States" description="Learn how Ralo grew from Telangana to 10 Indian states, our mission to make paddy farming affordable, and key mechanization milestones." path="/about" />
       {/* Hero */}
       <section className="py-20 bg-muted/50">
         <div className="container">
