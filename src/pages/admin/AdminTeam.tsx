@@ -18,7 +18,6 @@ interface TeamRow {
   created_at: string;
 }
 
-const PASSWORD_RE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[\s\S]{8,}$/;
 const CODE_RE = /^(ADM|STF)\d{3}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -94,10 +93,9 @@ const AdminTeam = () => {
       toast({ title: "Enter a valid email address", variant: "destructive" });
       return;
     }
-    if (!PASSWORD_RE.test(form.password)) {
+    if (!form.password) {
       toast({
-        title: "Password too weak",
-        description: "Use 8+ characters with upper, lower, a number and a special character.",
+        title: "Password is required",
         variant: "destructive",
       });
       return;
@@ -130,10 +128,6 @@ const AdminTeam = () => {
   const saveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editing) return;
-    if (editForm.password && !PASSWORD_RE.test(editForm.password)) {
-      toast({ title: "Password too weak", variant: "destructive" });
-      return;
-    }
     setSubmitting(true);
     try {
       await call({
@@ -255,14 +249,7 @@ const AdminTeam = () => {
           </div>
 
           <div className="md:col-span-2 rounded-2xl border border-border bg-muted/50 px-4 py-3">
-            <p className="text-sm font-display font-semibold text-foreground">Password must have</p>
-            <ul className="text-sm font-body text-muted-foreground mt-1 grid sm:grid-cols-2 gap-x-6 list-disc pl-5">
-              <li>Minimum 8 characters</li>
-              <li>At least one uppercase letter</li>
-              <li>At least one lowercase letter</li>
-              <li>At least one number</li>
-              <li>At least one special character (!@#$%^&amp;*)</li>
-            </ul>
+            <p className="text-sm font-body text-muted-foreground">Simple passwords are accepted, subject to the account service’s minimum requirements.</p>
           </div>
 
           <div className="md:col-span-2 flex flex-wrap gap-3">

@@ -5,3 +5,4 @@
 - Keep the existing static sitemap mechanism; refresh active product entries when updating SEO, and omit lastmod unless a page-specific content timestamp is verified.
 - Do not add invented prices, offers, aggregate ratings or customer reviews to structured data; use existing verified product and business information only.
 - Check the authenticated session and refresh it when near expiry before team-management function calls; use `src/lib/functionError.ts` to display server errors instead of generic non-2xx messages.
+- Delegate team password complexity and minimum length enforcement to the account service; the shared function password validator only checks input presence and type to avoid conflicting rules.
