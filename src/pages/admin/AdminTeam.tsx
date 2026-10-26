@@ -62,7 +62,12 @@ const AdminTeam = () => {
   }, [load]);
 
   const call = async (payload: Record<string, unknown>) => {
-    const { data: sessionData, error: sessionError } = await supabase.auth.refreshSession();
+    let { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionData.session && (sessionData.session.expires_at ?? 0) <= Math.floor(Date.now() / 1000) + 60) {
+      const refreshed = await supabase.auth.refreshSession();
+      sessionData = refreshed.data;
+      sessionError = refreshed.error;
+    }
     if (sessionError || !sessionData.session) {
       throw new Error("Your sign-in has expired. Please sign in again, then save your changes.");
     }
