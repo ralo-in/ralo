@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.58.0";
+import { hasPassword } from "./passwordPolicy.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -10,7 +11,6 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 
-const PASSWORD_RE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[\s\S]{8,}$/;
 const CODE_RE = /^(ADM|STF)\d{3}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
       if (!CODE_RE.test(userCode ?? "")) return json({ error: "User ID must look like ADM001 or STF004." }, 400);
       if (!fullName?.trim()) return json({ error: "Full name is required." }, 400);
       if (!EMAIL_RE.test(email ?? "")) return json({ error: "Enter a valid email address." }, 400);
-      if (!PASSWORD_RE.test(password ?? "")) return json({ error: "Password does not meet the requirements." }, 400);
+      if (!hasPassword(password)) return json({ error: "Password is required." }, 400);
       if (!["product_admin", "callback_admin"].includes(role)) return json({ error: "Invalid role." }, 400);
 
       const { data: created, error: createErr } = await admin.auth.admin.createUser({
@@ -84,7 +84,7 @@ Deno.serve(async (req) => {
       if (!row) return json({ error: "Team member not found." }, 404);
 
       if (password) {
-        if (!PASSWORD_RE.test(password)) return json({ error: "Password does not meet the requirements." }, 400);
+        if (!hasPassword(password)) return json({ error: "Enter a password." }, 400);
         const { error } = await admin.auth.admin.updateUserById(row.user_id, { password });
         if (error) return json({ error: error.message }, 400);
       }
