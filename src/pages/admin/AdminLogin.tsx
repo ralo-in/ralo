@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 const AdminLogin = () => {
   const { signIn, refreshAdmin, admin, user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
+  const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -23,9 +23,25 @@ const AdminLogin = () => {
     setError(null);
     setSubmitting(true);
 
-    const { error: signInError } = await signIn(email.trim(), password);
+    const identifier = userId.trim();
+    let email = identifier;
+
+    // A User ID (ADM001 / STF004) is looked up to its account; an email still works.
+    if (!identifier.includes("@")) {
+      const { data, error: lookupError } = await supabase.rpc("resolve_administrator_email", {
+        p_user_id: identifier,
+      });
+      if (lookupError || !data) {
+        setError("Invalid User ID or password.");
+        setSubmitting(false);
+        return;
+      }
+      email = data;
+    }
+
+    const { error: signInError } = await signIn(email, password);
     if (signInError) {
-      setError(signInError.includes("Invalid") ? "Invalid email or password." : signInError);
+      setError(signInError.includes("Invalid") ? "Invalid User ID or password." : signInError);
       setSubmitting(false);
       return;
     }
@@ -67,14 +83,15 @@ const AdminLogin = () => {
 
           <form onSubmit={handleSubmit} className="space-y-5 mt-6">
             <div>
-              <label className="block text-sm font-display font-semibold text-foreground mb-1.5">Email</label>
+              <label className="block text-sm font-display font-semibold text-foreground mb-1.5">User ID</label>
               <input
-                type="email"
+                type="text"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="username"
+                value={userId}
+                onChange={(e) => setUserId(e.target.value)}
                 className="w-full px-4 py-3 rounded-2xl border border-input bg-background text-foreground font-body text-sm focus:ring-2 focus:ring-ring outline-none"
-                placeholder="admin@raloagrotech.com"
+                placeholder="ADM001"
               />
             </div>
             <div>
@@ -82,6 +99,7 @@ const AdminLogin = () => {
               <input
                 type="password"
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full px-4 py-3 rounded-2xl border border-input bg-background text-foreground font-body text-sm focus:ring-2 focus:ring-ring outline-none"
