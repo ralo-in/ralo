@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      administrators: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          last_login: string | null
+          role: string
+          status: string
+          updated_at: string
+          user_code: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          last_login?: string | null
+          role: string
+          status?: string
+          updated_at?: string
+          user_code?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          last_login?: string | null
+          role?: string
+          status?: string
+          updated_at?: string
+          user_code?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       admins: {
         Row: {
           created_at: string
@@ -188,6 +227,7 @@ export type Database = {
     }
     Functions: {
       admin_role: { Args: { _user_id: string }; Returns: string }
+      administrator_role: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -196,7 +236,9 @@ export type Database = {
         Returns: boolean
       }
       is_any_admin: { Args: { _user_id: string }; Returns: boolean }
+      is_any_administrator: { Args: { _user_id: string }; Returns: boolean }
       is_product_admin: { Args: { _user_id: string }; Returns: boolean }
+      is_product_administrator: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "staff" | "user"

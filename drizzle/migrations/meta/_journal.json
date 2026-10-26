@@ -43,6 +43,13 @@
       "when": 1790337538042,
       "tag": "0005_tighten_contact_and_product_image_access",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793025593287,
+      "tag": "0006_administrators_table",
+      "breakpoints": true
     }
   ]
 }
