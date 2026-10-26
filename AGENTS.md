@@ -1,3 +1,6 @@
 # Project Architecture
 
 - Keep public catalogue priority rules in `src/lib/productSort.ts` so Home and Products always use identical ordering.
+- Use `src/lib/seo.ts` for public page URLs and private-route indexing rules so metadata remains consistent.
+- Keep the existing static sitemap mechanism; refresh active product entries when updating SEO, and omit lastmod unless a page-specific content timestamp is verified.
+- Do not add invented prices, offers, aggregate ratings or customer reviews to structured data; use existing verified product and business information only.

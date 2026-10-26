@@ -48,12 +48,12 @@ const Products = () => {
 
   return (
     <div className="min-h-screen pt-20 pb-20 md:pb-0">
-      <Seo title="Paddy Transplanters, Drones & Farm Machines | Ralo Products" description="Browse Ralo rice transplanters, agricultural drones, harvesters, pumps and solar irrigation systems with full specs and subsidy eligibility." path="/products" />
+      <Seo title="Paddy Transplanters, Agricultural Drones & Farm Equipment | Ralo" description="Compare Ralo rice transplanters, agricultural drones, tractor equipment, harvesters and irrigation systems. View specifications and enquire for current prices." path="/products" />
       <section className="py-20 bg-muted/50">
         <div className="container text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-primary font-display">Products</span>
           <h1 className="text-4xl md:text-5xl font-display font-extrabold text-foreground mt-3">
-            Paddy Plantation Machines South India
+            Paddy Transplanters & Agricultural Equipment
           </h1>
           <p className="text-lg text-muted-foreground font-body mt-3 max-w-2xl mx-auto">
             Complete range of agricultural machinery, drones, pumps and solar solutions. All backed by our 24/7 service network.

@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
-
-export const SITE_URL = "https://www.raloagrogenetics.com";
+import { sitePageUrl } from "@/lib/seo";
+export { SITE_URL } from "@/lib/seo";
 
 type SeoProps = {
   title: string;
@@ -11,7 +11,7 @@ type SeoProps = {
 };
 
 const Seo = ({ title, description, path, image, jsonLd }: SeoProps) => {
-  const url = `${SITE_URL}${path}`;
+  const url = sitePageUrl(path);
   return (
     <Helmet>
       <title>{title}</title>
