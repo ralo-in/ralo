@@ -45,7 +45,9 @@ const App = () => (
             <Route path="/products/:id" element={<ProductDetails />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/administrator/login" element={<AdminLogin />} />
+            <Route path="/administrator/signin" element={<AdminLogin />} />
+            <Route path="/administrator/login" element={<Navigate to="/administrator/signin" replace />} />
+
             <Route
               path="/administrator"
               element={

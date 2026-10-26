@@ -69,7 +69,8 @@ const Navbar = () => {
             </>
           ) : (
             <Link
-              to="/administrator/login"
+              to="/administrator/signin"
+
               className="px-4 py-2 rounded-2xl text-sm font-medium text-foreground hover:bg-muted"
             >
               Administrator

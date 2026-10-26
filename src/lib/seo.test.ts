@@ -8,7 +8,7 @@ describe("search domain and indexing", () => {
   });
   it("excludes administrator pages without excluding public product pages", () => {
     expect(routeRobots("/administrator")).toBe("noindex, nofollow");
-    expect(routeRobots("/administrator/login")).toBe("noindex, nofollow");
+    expect(routeRobots("/administrator/signin")).toBe("noindex, nofollow");
     expect(routeRobots("/administrator/products")).toBe("noindex, nofollow");
     expect(routeRobots("/products")).toBe("index, follow");
   });
