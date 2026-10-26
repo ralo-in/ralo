@@ -21,7 +21,7 @@ const AdminLayout = ({ title, subtitle, children }: AdminLayoutProps) => {
     { label: "Dashboard", path: "/administrator", icon: LayoutDashboard, show: true },
     { label: "Products", path: "/administrator/products", icon: Package, show: isAdmin },
     { label: "Callbacks", path: "/administrator/callbacks", icon: PhoneCall, show: true },
-    { label: "Admin & Staff", path: "/administrator/team", icon: Users, show: isAdmin },
+    { label: "Administrator & Staff", path: "/administrator/team", icon: Users, show: isAdmin },
   ].filter((l) => l.show);
 
   const handleLogout = async () => {
@@ -68,7 +68,7 @@ const AdminLayout = ({ title, subtitle, children }: AdminLayoutProps) => {
             <div className="w-9 h-9 rounded-2xl bg-primary/10 flex items-center justify-center">
               <ShieldCheck className="w-5 h-5 text-primary" />
             </div>
-            <span className="font-display font-bold text-foreground">Admin Portal</span>
+            <span className="font-display font-bold text-foreground">Administrator Portal</span>
           </div>
           {nav}
           {admin && (
@@ -77,7 +77,7 @@ const AdminLayout = ({ title, subtitle, children }: AdminLayoutProps) => {
                 <p className="font-display font-semibold text-sm text-foreground">{admin.fullName}</p>
                 <p className="text-xs text-muted-foreground font-body truncate">{admin.email}</p>
                 <span className="inline-block mt-2 text-xs font-display font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
-                  {isAdmin ? "Admin" : "Staff"}
+                  {isAdmin ? "Administrator" : "Staff"}
                 </span>
               </div>
             </div>
@@ -92,7 +92,7 @@ const AdminLayout = ({ title, subtitle, children }: AdminLayoutProps) => {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-6">
-                <span className="font-display font-bold text-foreground">Admin Portal</span>
+                <span className="font-display font-bold text-foreground">Administrator Portal</span>
                 <button onClick={() => setOpen(false)} className="p-2 rounded-2xl hover:bg-muted">
                   <X className="w-5 h-5" />
                 </button>

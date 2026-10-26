@@ -28,9 +28,9 @@ const ProtectedRoute = ({ children, allowedRoles }: ProtectedRouteProps) => {
     return (
       <div className="min-h-screen pt-28 pb-20 container max-w-lg text-center">
         <ShieldAlert className="w-12 h-12 text-destructive mx-auto" />
-        <h1 className="text-2xl font-display font-bold text-foreground mt-4">No admin access</h1>
+        <h1 className="text-2xl font-display font-bold text-foreground mt-4">No administrator access</h1>
         <p className="text-muted-foreground font-body mt-2">
-          This account is signed in but is not registered as a Ralo admin.
+          This account is signed in but is not registered as a Ralo administrator.
         </p>
         <a href="/" className="inline-block mt-6 px-5 py-2.5 rounded-2xl bg-primary text-primary-foreground font-display font-semibold">
           Back to home

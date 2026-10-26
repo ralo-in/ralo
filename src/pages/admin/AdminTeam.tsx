@@ -30,7 +30,7 @@ const emptyForm = {
   status: "active",
 };
 
-const roleLabel = (role: string) => (role === "product_administrator" ? "Admin" : "Staff");
+const roleLabel = (role: string) => (role === "product_administrator" ? "Administrator" : "Staff");
 
 const AdminTeam = () => {
   const { admin } = useAuth();
@@ -181,15 +181,15 @@ const AdminTeam = () => {
     "w-full px-4 py-3 rounded-2xl border border-input bg-background text-foreground font-body text-sm focus:ring-2 focus:ring-ring outline-none";
 
   return (
-    <AdminLayout title="Admin & Staff Team" subtitle="Create and manage the people who can access this portal">
+    <AdminLayout title="Administrator & Staff Team" subtitle="Create and manage the people who can access this portal">
       {/* Create */}
       <section className="bg-card rounded-3xl border border-border p-6 shadow-card">
         <div className="flex items-center gap-2">
           <UserPlus className="w-5 h-5 text-primary" />
-          <h2 className="text-lg font-display font-bold text-foreground">Create new Admin or Staff</h2>
+          <h2 className="text-lg font-display font-bold text-foreground">Create new Administrator or Staff</h2>
         </div>
         <p className="text-sm font-body text-muted-foreground bg-secondary/40 rounded-2xl px-4 py-3 mt-4">
-          Admins can create Admin and Staff accounts with their own User ID and starting password. Sign-in credentials
+          Admins can create Administrator and Staff accounts with their own User ID and starting password. Sign-in credentials
           are held by the secure accounts system — passwords are never stored or shown anywhere in this portal.
         </p>
 
@@ -236,7 +236,7 @@ const AdminTeam = () => {
           <div>
             <label className="block text-sm font-display font-semibold mb-1.5">Role</label>
             <select className={inputClass} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
-              <option value="product_administrator">Admin — products and callbacks</option>
+              <option value="product_administrator">Administrator — products and callbacks</option>
               <option value="callback_administrator">Staff — callbacks only</option>
             </select>
           </div>
@@ -382,7 +382,7 @@ const AdminTeam = () => {
             <div>
               <label className="block text-sm font-display font-semibold mb-1.5">Role</label>
               <select className={inputClass} value={editForm.role} onChange={(e) => setEditForm({ ...editForm, role: e.target.value })}>
-                <option value="product_administrator">Admin</option>
+                <option value="product_administrator">Administrator</option>
                 <option value="callback_administrator">Staff</option>
               </select>
             </div>

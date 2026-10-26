@@ -33,7 +33,7 @@ const AdminLogin = () => {
     const profile = await refreshAdmin();
     if (!profile) {
       await supabase.auth.signOut();
-      setError("This account does not have admin access.");
+      setError("This account does not have administrator access.");
       setSubmitting(false);
       return;
     }
@@ -60,7 +60,7 @@ const AdminLogin = () => {
           <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
             <ShieldCheck className="w-6 h-6 text-primary" />
           </div>
-          <h1 className="text-2xl font-display font-bold text-foreground mt-4">Admin Login</h1>
+          <h1 className="text-2xl font-display font-bold text-foreground mt-4">Administrator Login</h1>
           <p className="text-sm text-muted-foreground font-body mt-1">
             Sign in to manage products and callback requests.
           </p>

@@ -46,8 +46,8 @@ const AdminDashboard = () => {
     },
     {
       icon: BarChart3,
-      title: "Admin & Staff Team",
-      desc: "Create Admin and Staff accounts, update their details and control who can access which dashboard.",
+      title: "Administrator & Staff Team",
+      desc: "Create Administrator and Staff accounts, update their details and control who can access which dashboard.",
       cta: "Open Team",
       to: "/administrator/team",
       show: isAdmin,
@@ -63,7 +63,7 @@ const AdminDashboard = () => {
 
   return (
     <AdminLayout
-      title="Welcome to Admin Portal"
+      title="Welcome to Administrator Portal"
       subtitle="Manage products, callbacks and team members from one centralised dashboard"
     >
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

@@ -72,7 +72,7 @@ const Navbar = () => {
               to="/administrator/login"
               className="px-4 py-2 rounded-2xl text-sm font-medium text-foreground hover:bg-muted"
             >
-              Admin
+              Administrator
             </Link>
           )}
           <a
@@ -140,7 +140,7 @@ const Navbar = () => {
                   onClick={() => setIsOpen(false)}
                   className="px-4 py-3 rounded-2xl text-sm font-medium text-foreground hover:bg-muted"
                 >
-                  Admin Login
+                  Administrator Login
                 </Link>
               )}
             </div>
