@@ -189,7 +189,7 @@ const AdminTeam = () => {
           <h2 className="text-lg font-display font-bold text-foreground">Create new Administrator or Staff</h2>
         </div>
         <p className="text-sm font-body text-muted-foreground bg-secondary/40 rounded-2xl px-4 py-3 mt-4">
-          Admins can create Administrator and Staff accounts with their own User ID and starting password. Sign-in credentials
+          Administrators can create Administrator and Staff accounts with their own User ID and starting password. Sign-in credentials
           are held by the secure accounts system — passwords are never stored or shown anywhere in this portal.
         </p>
 
