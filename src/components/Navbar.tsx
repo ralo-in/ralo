@@ -140,7 +140,7 @@ const Navbar = () => {
                   onClick={() => setIsOpen(false)}
                   className="px-4 py-3 rounded-2xl text-sm font-medium text-foreground hover:bg-muted"
                 >
-                  Administrator Login
+                  Administrator Sign In
                 </Link>
               )}
             </div>
