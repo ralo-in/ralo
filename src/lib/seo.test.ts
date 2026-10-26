@@ -6,7 +6,7 @@ describe("search domain and indexing", () => {
     expect(sitePageUrl("/")).toBe("https://shop.raloagrogenetics.com/");
     expect(sitePageUrl("/products/real-product-id")).toBe("https://shop.raloagrogenetics.com/products/real-product-id");
   });
-  it("excludes admin pages without excluding public product pages", () => {
+  it("excludes administrator pages without excluding public product pages", () => {
     expect(routeRobots("/administrator")).toBe("noindex, nofollow");
     expect(routeRobots("/administrator/login")).toBe("noindex, nofollow");
     expect(routeRobots("/administrator/products")).toBe("noindex, nofollow");
