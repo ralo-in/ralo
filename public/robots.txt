@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.raloagrogenetics.com/sitemap.xml
+Sitemap: https://shop.raloagrogenetics.com/sitemap.xml
