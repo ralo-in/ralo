@@ -20,7 +20,7 @@ export async function functionErrorMessage(error: unknown, data?: unknown): Prom
     } catch {
       // A gateway may return a non-JSON response.
     }
-    if (response.status === 403) return "Only an active Admin can manage team members.";
+    if (response.status === 403) return "Only an active Administrator can manage team members.";
   }
   return fallback;
 }

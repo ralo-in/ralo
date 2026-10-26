@@ -1,0 +1,4 @@
+CREATE POLICY "Product administrators can upload product images" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'product_images' AND public.is_product_administrator(auth.uid()));
+CREATE POLICY "Product administrators can update product images" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'product_images' AND public.is_product_administrator(auth.uid())) WITH CHECK (bucket_id = 'product_images' AND public.is_product_administrator(auth.uid()));
+CREATE POLICY "Product administrators can delete product images" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'product_images' AND public.is_product_administrator(auth.uid()));
+CREATE POLICY "Product administrators can read product images" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'product_images' AND public.is_product_administrator(auth.uid()));

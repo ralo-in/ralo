@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 const AdminDashboard = () => {
   const { admin } = useAuth();
-  const isAdmin = admin?.role === "product_admin";
+  const isAdmin = admin?.role === "product_administrator";
   const [stats, setStats] = useState({ products: 0, callbacks: 0, pending: 0, team: 0 });
 
   useEffect(() => {
@@ -16,7 +16,7 @@ const AdminDashboard = () => {
         supabase.from("products").select("id", { count: "exact", head: true }),
         supabase.from("contacts").select("id", { count: "exact", head: true }),
         supabase.from("contacts").select("id", { count: "exact", head: true }).eq("is_answered", false),
-        supabase.from("admins").select("id", { count: "exact", head: true }),
+        supabase.from("administrators").select("id", { count: "exact", head: true }),
       ]);
       setStats({
         products: products.count ?? 0,
@@ -33,7 +33,7 @@ const AdminDashboard = () => {
       title: "Products Management",
       desc: "View, add, edit, and delete products from your catalogue. Manage images, pricing and product status.",
       cta: "Manage Products",
-      to: "/admin/products",
+      to: "/administrator/products",
       show: isAdmin,
     },
     {
@@ -41,15 +41,15 @@ const AdminDashboard = () => {
       title: "Callback Requests",
       desc: "Review every callback and enquiry from the website, add private notes and mark them as responded.",
       cta: "View Callbacks",
-      to: "/admin/callbacks",
+      to: "/administrator/callbacks",
       show: true,
     },
     {
       icon: BarChart3,
-      title: "Admin & Staff Team",
-      desc: "Create Admin and Staff accounts, update their details and control who can access which dashboard.",
+      title: "Administrator & Staff Team",
+      desc: "Create Administrator and Staff accounts, update their details and control who can access which dashboard.",
       cta: "Open Team",
-      to: "/admin/team",
+      to: "/administrator/team",
       show: isAdmin,
     },
   ].filter((c) => c.show);
@@ -63,7 +63,7 @@ const AdminDashboard = () => {
 
   return (
     <AdminLayout
-      title="Welcome to Admin Portal"
+      title="Welcome to Administrator Portal"
       subtitle="Manage products, callbacks and team members from one centralised dashboard"
     >
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

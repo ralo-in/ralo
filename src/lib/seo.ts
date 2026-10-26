@@ -5,7 +5,7 @@ export function sitePageUrl(path: string) {
 }
 
 export function routeRobots(path: string) {
-  return path === "/admin" || path.startsWith("/admin/")
+  return path === "/administrator" || path.startsWith("/administrator/")
     ? "noindex, nofollow"
     : "index, follow";
 }

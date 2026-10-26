@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, ReactNode } fr
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
-export type AdminRole = "product_admin" | "callback_admin";
+export type AdminRole = "product_administrator" | "callback_administrator";
 
 export interface AdminProfile {
   userId: string;
@@ -27,7 +27,7 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 async function fetchAdmin(userId: string): Promise<AdminProfile | null> {
   const { data, error } = await supabase
-    .from("admins")
+    .from("administrators")
     .select("user_id, email, full_name, role, status, user_code")
     .eq("user_id", userId)
     .maybeSingle();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasPassword } from "../../supabase/functions/admin-users/passwordPolicy";
+import { hasPassword } from "../../supabase/functions/administrator-users/passwordPolicy";
 
 describe("admin password input", () => {
   it("allows simple passwords without uppercase, numbers or symbols", () => {

@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { routeRobots } from "@/lib/seo";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -45,9 +45,9 @@ const App = () => (
             <Route path="/products/:id" element={<ProductDetails />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/administrator/login" element={<AdminLogin />} />
             <Route
-              path="/admin"
+              path="/administrator"
               element={
                 <ProtectedRoute>
                   <AdminDashboard />
@@ -55,29 +55,34 @@ const App = () => (
               }
             />
             <Route
-              path="/admin/team"
+              path="/administrator/team"
               element={
-                <ProtectedRoute allowedRoles={["product_admin"]}>
+                <ProtectedRoute allowedRoles={["product_administrator"]}>
                   <AdminTeam />
                 </ProtectedRoute>
               }
             />
             <Route
-              path="/admin/products"
+              path="/administrator/products"
               element={
-                <ProtectedRoute allowedRoles={["product_admin"]}>
+                <ProtectedRoute allowedRoles={["product_administrator"]}>
                   <AdminProducts />
                 </ProtectedRoute>
               }
             />
             <Route
-              path="/admin/callbacks"
+              path="/administrator/callbacks"
               element={
-                <ProtectedRoute allowedRoles={["product_admin", "callback_admin"]}>
+                <ProtectedRoute allowedRoles={["product_administrator", "callback_administrator"]}>
                   <AdminCallbacks />
                 </ProtectedRoute>
               }
             />
+            <Route path="/admin" element={<Navigate to="/administrator" replace />} />
+            <Route path="/admin/login" element={<Navigate to="/administrator/login" replace />} />
+            <Route path="/admin/team" element={<Navigate to="/administrator/team" replace />} />
+            <Route path="/admin/products" element={<Navigate to="/administrator/products" replace />} />
+            <Route path="/admin/callbacks" element={<Navigate to="/administrator/callbacks" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Footer />
