@@ -139,7 +139,7 @@ const StatItem = ({ stat }: { stat: (typeof stats)[number] }) => {
 const Index = () => {
   return (
     <div className="min-h-screen">
-      <Seo title="Ralo Agro Genetics – Paddy Transplanters, Drones & Farm Machines" description="Ralo supplies rice transplanters, agricultural drones, pumps and solar irrigation across 10 Indian states, with 10,000+ machines sold." path="/" />
+      <Seo title="Paddy Transplanters & Farm Equipment | Ralo Agro Genetics" description="Explore Ralo paddy transplanters, agricultural drones, harvesters, pumps and solar irrigation. Request prices and subsidy guidance across 10 Indian states." path="/" />
       {/* Hero */}
       <section className="relative mt-24 md:mt-28 h-[15rem] sm:h-[17rem] lg:h-[19rem] flex items-center overflow-hidden">
         <div className="absolute inset-0">
@@ -161,7 +161,7 @@ const Index = () => {
               #1 Agrotech in India
             </span>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold text-primary-foreground leading-tight tracking-tight">
-              The Future of Paddy is Here.
+              Ralo Paddy Transplanters & Farm Equipment
             </h1>
             <p className="text-sm sm:text-base font-telugu text-primary-foreground/80 mt-1">వరి సాగులో నవశకం.</p>
             <p className="hidden sm:block text-sm text-primary-foreground/70 mt-2 font-body max-w-lg leading-relaxed">

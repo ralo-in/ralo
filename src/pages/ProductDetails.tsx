@@ -1,4 +1,5 @@
 import Seo from "@/components/Seo";
+import { sitePageUrl } from "@/lib/seo";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, ImageOff, Info, Quote, Send, Star } from "lucide-react";
@@ -69,19 +70,29 @@ const ProductDetails = () => {
     <div className="min-h-screen pt-24 pb-24 md:pb-16">
       {selected && (
         <Seo
-          title={`${selected.product_name} – Price, Specs & Subsidy | Ralo`}
-          description={(selected.product_disc || `${selected.product_name} by Ralo.`).slice(0, 155)}
+          title={`${selected.product_name} – Specifications & Price Enquiry | Ralo`}
+          description={`${selected.product_name} by Ralo. ${selected.product_disc || "View product specifications and photos."} Enquire for current prices${selected.subsidy_eligible ? " and subsidy guidance" : ""}.`.slice(0, 160)}
           path={`/products/${selected.id}`}
           image={selectedImage}
           jsonLd={{
             "@context": "https://schema.org",
+            "@graph": [{
             "@type": "Product",
+            "@id": `${sitePageUrl(`/products/${selected.id}`)}#product`,
             name: selected.product_name,
             description: selected.product_disc ?? undefined,
             category: selected.category ?? undefined,
             image: selectedImage ?? undefined,
             brand: { "@type": "Brand", name: "Ralo" },
-            url: `https://www.raloagrogenetics.com/products/${selected.id}`,
+            url: sitePageUrl(`/products/${selected.id}`),
+            }, {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: sitePageUrl("/") },
+                { "@type": "ListItem", position: 2, name: "Products", item: sitePageUrl("/products") },
+                { "@type": "ListItem", position: 3, name: selected.product_name, item: sitePageUrl(`/products/${selected.id}`) },
+              ],
+            }],
           }}
         />
       )}
