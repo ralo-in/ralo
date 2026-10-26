@@ -21,7 +21,7 @@ const ProtectedRoute = ({ children, allowedRoles }: ProtectedRouteProps) => {
   }
 
   if (!user) {
-    return <Navigate to="/administrator/login" state={{ from: location.pathname }} replace />;
+    return <Navigate to="/administrator/signin" state={{ from: location.pathname }} replace />;
   }
 
   if (!admin) {
