@@ -4,6 +4,7 @@ import AdminLayout from "@/components/admin/AdminLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "@/hooks/use-toast";
+import { functionErrorMessage } from "@/lib/functionError";
 
 interface TeamRow {
   id: string;
@@ -61,9 +62,17 @@ const AdminTeam = () => {
   }, [load]);
 
   const call = async (payload: Record<string, unknown>) => {
-    const { data, error: fnErr } = await supabase.functions.invoke("admin-users", { body: payload });
-    if (fnErr) throw new Error((data as { error?: string })?.error ?? fnErr.message);
-    if ((data as { error?: string })?.error) throw new Error((data as { error?: string }).error!);
+    const { data: sessionData, error: sessionError } = await supabase.auth.refreshSession();
+    if (sessionError || !sessionData.session) {
+      throw new Error("Your sign-in has expired. Please sign in again, then save your changes.");
+    }
+    const { data, error: fnErr } = await supabase.functions.invoke("admin-users", {
+      body: payload,
+      headers: { Authorization: `Bearer ${sessionData.session.access_token}` },
+    });
+    if (fnErr) throw new Error(await functionErrorMessage(fnErr, data));
+    const responseError = (data as { error?: string } | null)?.error;
+    if (responseError) throw new Error(responseError);
   };
 
   const handleCreate = async (e: React.FormEvent) => {
