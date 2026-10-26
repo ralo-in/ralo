@@ -14,7 +14,7 @@ const AdminLogin = () => {
 
   useEffect(() => {
     if (!authLoading && user && admin && admin.status === "active") {
-      navigate("/admin", { replace: true });
+      navigate("/administrator", { replace: true });
     }
   }, [authLoading, user, admin, navigate]);
 
@@ -46,11 +46,11 @@ const AdminLogin = () => {
     }
 
     await supabase
-      .from("admins")
+      .from("administrators")
       .update({ last_login: new Date().toISOString() })
       .eq("user_id", profile.userId);
 
-    navigate("/admin", { replace: true });
+    navigate("/administrator", { replace: true });
   };
 
   return (

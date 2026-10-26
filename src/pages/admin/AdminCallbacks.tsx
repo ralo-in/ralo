@@ -62,12 +62,12 @@ const AdminCallbacks = () => {
           <div>
             <h1 className="text-3xl font-display font-extrabold text-foreground">Callback Requests</h1>
             <p className="text-sm text-muted-foreground font-body mt-1">
-              Signed in as {admin?.fullName} ({admin?.role === "product_admin" ? "Product Admin" : "Callback Admin"})
+              Signed in as {admin?.fullName} ({admin?.role === "product_administrator" ? "Product Admin" : "Callback Admin"})
             </p>
           </div>
-          {admin?.role === "product_admin" && (
+          {admin?.role === "product_administrator" && (
             <Link
-              to="/admin/products"
+              to="/administrator/products"
               className="px-5 py-2.5 rounded-2xl bg-primary text-primary-foreground text-sm font-display font-semibold btn-mechanical"
             >
               Manage Products

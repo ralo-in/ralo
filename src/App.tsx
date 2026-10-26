@@ -45,9 +45,9 @@ const App = () => (
             <Route path="/products/:id" element={<ProductDetails />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/administrator/login" element={<AdminLogin />} />
             <Route
-              path="/admin"
+              path="/administrator"
               element={
                 <ProtectedRoute>
                   <AdminDashboard />
@@ -55,25 +55,25 @@ const App = () => (
               }
             />
             <Route
-              path="/admin/team"
+              path="/administrator/team"
               element={
-                <ProtectedRoute allowedRoles={["product_admin"]}>
+                <ProtectedRoute allowedRoles={["product_administrator"]}>
                   <AdminTeam />
                 </ProtectedRoute>
               }
             />
             <Route
-              path="/admin/products"
+              path="/administrator/products"
               element={
-                <ProtectedRoute allowedRoles={["product_admin"]}>
+                <ProtectedRoute allowedRoles={["product_administrator"]}>
                   <AdminProducts />
                 </ProtectedRoute>
               }
             />
             <Route
-              path="/admin/callbacks"
+              path="/administrator/callbacks"
               element={
-                <ProtectedRoute allowedRoles={["product_admin", "callback_admin"]}>
+                <ProtectedRoute allowedRoles={["product_administrator", "callback_administrator"]}>
                   <AdminCallbacks />
                 </ProtectedRoute>
               }

@@ -175,7 +175,7 @@ const AdminProducts = () => {
           </div>
           <div className="flex gap-3">
             <Link
-              to="/admin/callbacks"
+              to="/administrator/callbacks"
               className="px-5 py-2.5 rounded-2xl bg-muted text-foreground text-sm font-display font-semibold"
             >
               Callback Requests

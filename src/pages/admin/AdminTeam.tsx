@@ -26,11 +26,11 @@ const emptyForm = {
   fullName: "",
   email: "",
   password: "",
-  role: "product_admin",
+  role: "product_administrator",
   status: "active",
 };
 
-const roleLabel = (role: string) => (role === "product_admin" ? "Admin" : "Staff");
+const roleLabel = (role: string) => (role === "product_administrator" ? "Admin" : "Staff");
 
 const AdminTeam = () => {
   const { admin } = useAuth();
@@ -40,12 +40,12 @@ const AdminTeam = () => {
   const [form, setForm] = useState(emptyForm);
   const [submitting, setSubmitting] = useState(false);
   const [editing, setEditing] = useState<TeamRow | null>(null);
-  const [editForm, setEditForm] = useState({ fullName: "", role: "product_admin", status: "active", password: "" });
+  const [editForm, setEditForm] = useState({ fullName: "", role: "product_administrator", status: "active", password: "" });
 
   const load = useCallback(async () => {
     setLoading(true);
     const { data, error: err } = await supabase
-      .from("admins")
+      .from("administrators")
       .select("id, user_id, user_code, full_name, email, role, status, last_login, created_at")
       .order("created_at", { ascending: true });
     if (err) setError("Could not load the team list.");
@@ -70,7 +70,7 @@ const AdminTeam = () => {
     if (sessionError || !sessionData.session) {
       throw new Error("Your sign-in has expired. Please sign in again, then save your changes.");
     }
-    const { data, error: fnErr } = await supabase.functions.invoke("admin-users", {
+    const { data, error: fnErr } = await supabase.functions.invoke("administrator-users", {
       body: payload,
       headers: { Authorization: `Bearer ${sessionData.session.access_token}` },
     });
@@ -236,8 +236,8 @@ const AdminTeam = () => {
           <div>
             <label className="block text-sm font-display font-semibold mb-1.5">Role</label>
             <select className={inputClass} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
-              <option value="product_admin">Admin — products and callbacks</option>
-              <option value="callback_admin">Staff — callbacks only</option>
+              <option value="product_administrator">Admin — products and callbacks</option>
+              <option value="callback_administrator">Staff — callbacks only</option>
             </select>
           </div>
           <div>
@@ -321,7 +321,7 @@ const AdminTeam = () => {
                     <td className="py-3 pr-4">
                       <span
                         className={`px-2.5 py-1 rounded-full text-xs font-display font-semibold ${
-                          row.role === "product_admin"
+                          row.role === "product_administrator"
                             ? "bg-primary/10 text-primary"
                             : "bg-secondary text-secondary-foreground"
                         }`}
@@ -382,8 +382,8 @@ const AdminTeam = () => {
             <div>
               <label className="block text-sm font-display font-semibold mb-1.5">Role</label>
               <select className={inputClass} value={editForm.role} onChange={(e) => setEditForm({ ...editForm, role: e.target.value })}>
-                <option value="product_admin">Admin</option>
-                <option value="callback_admin">Staff</option>
+                <option value="product_administrator">Admin</option>
+                <option value="callback_administrator">Staff</option>
               </select>
             </div>
             <div>

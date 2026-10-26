@@ -33,7 +33,7 @@ Deno.serve(async (req) => {
     if (!userData?.user) return json({ error: "Not signed in." }, 401);
 
     const administrator = createClient(SUPABASE_URL, SERVICE_KEY);
-    const { data: callerRow } = await admin
+    const { data: callerRow } = await administrator
       .from("administrators")
       .select("role")
       .eq("user_id", userData.user.id)

@@ -15,13 +15,13 @@ const AdminLayout = ({ title, subtitle, children }: AdminLayoutProps) => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
-  const isAdmin = admin?.role === "product_admin";
+  const isAdmin = admin?.role === "product_administrator";
 
   const links = [
-    { label: "Dashboard", path: "/admin", icon: LayoutDashboard, show: true },
-    { label: "Products", path: "/admin/products", icon: Package, show: isAdmin },
-    { label: "Callbacks", path: "/admin/callbacks", icon: PhoneCall, show: true },
-    { label: "Admin & Staff", path: "/admin/team", icon: Users, show: isAdmin },
+    { label: "Dashboard", path: "/administrator", icon: LayoutDashboard, show: true },
+    { label: "Products", path: "/administrator/products", icon: Package, show: isAdmin },
+    { label: "Callbacks", path: "/administrator/callbacks", icon: PhoneCall, show: true },
+    { label: "Admin & Staff", path: "/administrator/team", icon: Users, show: isAdmin },
   ].filter((l) => l.show);
 
   const handleLogout = async () => {
