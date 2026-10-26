@@ -137,7 +137,7 @@ const Navbar = () => {
                 </>
               ) : (
                 <Link
-                  to="/administrator/login"
+                  to="/administrator/signin"
                   onClick={() => setIsOpen(false)}
                   className="px-4 py-3 rounded-2xl text-sm font-medium text-foreground hover:bg-muted"
                 >
