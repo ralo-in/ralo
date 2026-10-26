@@ -239,6 +239,10 @@ export type Database = {
       is_any_administrator: { Args: { _user_id: string }; Returns: boolean }
       is_product_admin: { Args: { _user_id: string }; Returns: boolean }
       is_product_administrator: { Args: { _user_id: string }; Returns: boolean }
+      resolve_administrator_email: {
+        Args: { p_user_id: string }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "staff" | "user"

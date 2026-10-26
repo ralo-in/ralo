@@ -57,6 +57,13 @@
       "when": 1793025619988,
       "tag": "0007_administrator_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793026184306,
+      "tag": "0008_resolve_administrator_email",
+      "breakpoints": true
     }
   ]
 }
