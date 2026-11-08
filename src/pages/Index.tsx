@@ -101,7 +101,12 @@ function HeroSlides() {
           key={src}
           className={`absolute inset-0 transition-opacity duration-700 ${i === index % list.length ? "opacity-100" : "opacity-0"}`}
         >
-          <img src={src} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70" />
+          <img
+            src={src}
+            alt=""
+            aria-hidden
+            className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70"
+          />
           <img
             src={src}
             alt={i === 0 ? "Ralo rice transplanters in a green paddy field" : `Ralo banner slide ${i + 1}`}
@@ -183,7 +188,11 @@ const StatItem = ({ stat }: { stat: (typeof stats)[number] }) => {
 const Index = () => {
   return (
     <div className="min-h-screen">
-      <Seo title="Paddy Transplanters & Farm Equipment | Ralo Agro Genetics" description="Explore Ralo paddy transplanters, agricultural drones, harvesters, pumps and solar irrigation. Request prices and subsidy guidance across 10 Indian states." path="/" />
+      <Seo
+        title="Paddy Transplanters & Farm Equipment | Ralo Agro Genetics"
+        description="Explore Ralo paddy transplanters, agricultural drones, harvesters, pumps and solar irrigation. Request prices and subsidy guidance across 10 Indian states."
+        path="/"
+      />
       {/* Hero */}
       <section className="relative h-[60vh] min-h-[18rem] max-h-[44rem] flex items-center overflow-hidden">
         <div className="absolute inset-0">
@@ -259,11 +268,9 @@ const Index = () => {
           <div className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-primary font-display">Our Products</span>
             <h2 className="text-3xl md:text-4xl font-display font-extrabold text-foreground mt-2">
-              Machines Built for South Indian Fields
+              Machines Built for Indian Fields
             </h2>
-            <p className="text-muted-foreground mt-3 font-body max-w-lg mx-auto">
-              దక్షిణ భారత పొలాల కోసం నిర్మించిన యంత్రాలు
-            </p>
+            <p className="text-muted-foreground mt-3 font-body max-w-lg mx-auto">భారత పొలాల కోసం నిర్మించిన యంత్రాలు</p>
           </div>
           <HomeProductGrid />
           <div className="text-center mt-10">
