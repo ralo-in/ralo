@@ -12,6 +12,7 @@ import { sortByProductPriority } from "@/lib/productSort";
 import type { Tables } from "@/integrations/supabase/types";
 import { testimonials } from "@/data/testimonials";
 import { fetchBanners } from "@/lib/banners";
+import { whatsappHref } from "@/lib/contact";
 
 const trustItems = [
   "10,000+ Machines Sold",
@@ -337,7 +338,7 @@ const Index = () => {
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a
-                href="https://wa.me/917207284429"
+                href={whatsappHref()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl border-2 border-primary-foreground/30 text-primary-foreground font-display font-bold btn-mechanical hover:bg-primary-foreground/10 transition-colors"

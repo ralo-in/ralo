@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
-import { regionalContacts, telHref, whatsappHref, showrooms } from "@/lib/contact";
+import { regionalContacts, telHref, whatsappHref, showrooms, WHATSAPP_NUMBER } from "@/lib/contact";
 
 const Contact = () => {
   const [params] = useSearchParams();
@@ -232,7 +232,7 @@ const Contact = () => {
                       <MessageCircle className="w-5 h-5 text-accent" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold font-display">WhatsApp · +91 72072 84429</p>
+                      <p className="text-sm font-semibold font-display">WhatsApp · +91 {WHATSAPP_NUMBER.slice(0, 5)} {WHATSAPP_NUMBER.slice(5)}</p>
                       <p className="text-xs text-muted-foreground font-body">Fastest response</p>
                     </div>
                   </a>

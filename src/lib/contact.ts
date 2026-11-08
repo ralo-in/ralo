@@ -6,7 +6,7 @@ export const regionalContacts = [
   { phone: "7207154429", states: "Maharashtra, Kerala, Tamil Nadu, Uttar Pradesh" },
 ] as const;
 
-export const WHATSAPP_NUMBER = "7207284429";
+export const WHATSAPP_NUMBER = "9700684429";
 
 export const telHref = (phone: string) => `tel:+91${phone}`;
 

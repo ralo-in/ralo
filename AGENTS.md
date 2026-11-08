@@ -1,5 +1,7 @@
 # Project Architecture
 
+- Keep WhatsApp destinations and displayed numbers sourced from `src/lib/contact.ts` so all enquiry links remain consistent.
+
 - Keep public catalogue priority rules in `src/lib/productSort.ts` so Home and Products always use identical ordering.
 - Use `src/lib/seo.ts` for public page URLs and private-route indexing rules so metadata remains consistent.
 - Keep the existing static sitemap mechanism; refresh active product entries when updating SEO, and omit lastmod unless a page-specific content timestamp is verified.
