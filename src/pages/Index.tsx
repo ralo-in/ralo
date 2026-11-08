@@ -165,7 +165,7 @@ const StatItem = ({ stat }: { stat: (typeof stats)[number] }) => {
   return (
     <div ref={ref} className="text-center">
       {stat.map ? (
-        <div className="flex justify-center">
+        <div className="flex justify-center md:-mt-8">
           <img
             src={statesMap}
             alt="Map of India highlighting the 10 states Ralo serves"
@@ -239,7 +239,7 @@ const Index = () => {
       {/* Stats */}
       <section className="py-20 bg-muted/50">
         <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center">
             {stats.map((stat) => (
               <StatItem key={stat.label} stat={stat} />
             ))}
