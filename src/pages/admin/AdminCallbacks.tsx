@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertCircle, Inbox, Loader2 } from "lucide-react";
+import { AlertCircle, ArrowDownUp, Download, Inbox, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "@/hooks/use-toast";
@@ -14,6 +14,61 @@ const AdminCallbacks = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [newestFirst, setNewestFirst] = useState(true);
+  const [exporting, setExporting] = useState(false);
+
+  const sorted = [...rows].sort((a, b) => {
+    const d = new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+    return newestFirst ? -d : d;
+  });
+
+  const downloadExcel = async () => {
+    setExporting(true);
+    try {
+      const ExcelJS = (await import("exceljs")).default;
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet("Callback Requests");
+      ws.columns = [
+        { header: "Date", key: "date", width: 22 },
+        { header: "Name", key: "name", width: 22 },
+        { header: "Phone", key: "phone", width: 16 },
+        { header: "Email", key: "email", width: 26 },
+        { header: "Place", key: "place", width: 18 },
+        { header: "Type", key: "type", width: 22 },
+        { header: "Message", key: "message", width: 40 },
+        { header: "Notes", key: "notes", width: 30 },
+        { header: "Status", key: "status", width: 16 },
+      ];
+      ws.getRow(1).font = { bold: true };
+      sorted.forEach((r) =>
+        ws.addRow({
+          date: new Date(r.created_at).toLocaleString(),
+          name: r.name,
+          phone: r.phone_number ?? "",
+          email: r.email ?? "",
+          place: r.location ?? "",
+          type: r.inquiry_type,
+          message: r.message,
+          notes: r.internal_notes ?? "",
+          status: r.is_answered ? "Responded" : "Not responded",
+        }),
+      );
+      const buf = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `callback-requests-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    } catch (e) {
+      toast({ title: "Could not create Excel file", description: String(e), variant: "destructive" });
+    } finally {
+      setExporting(false);
+    }
+  };
 
   const load = async () => {
     const { data, error: fetchError } = await supabase
@@ -65,6 +120,20 @@ const AdminCallbacks = () => {
               Signed in as {admin?.fullName} ({admin?.role === "product_administrator" ? "Product Administrator" : "Callback Administrator"})
             </p>
           </div>
+          <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => setNewestFirst((v) => !v)}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-border bg-card text-sm font-display font-semibold text-foreground"
+          >
+            <ArrowDownUp className="w-4 h-4" /> Date: {newestFirst ? "Newest first" : "Oldest first"}
+          </button>
+          <button
+            onClick={downloadExcel}
+            disabled={exporting || rows.length === 0}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-accent text-accent-foreground text-sm font-display font-semibold btn-mechanical disabled:opacity-60"
+          >
+            <Download className="w-4 h-4" /> {exporting ? "Preparing…" : "Download Excel"}
+          </button>
           {admin?.role === "product_administrator" && (
             <Link
               to="/administrator/products"
@@ -73,6 +142,7 @@ const AdminCallbacks = () => {
               Manage Products
             </Link>
           )}
+          </div>
         </div>
 
         {loading && (
@@ -113,7 +183,7 @@ const AdminCallbacks = () => {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => (
+                {sorted.map((row) => (
                   <tr key={row.id} className="border-t border-border align-top">
                     <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{new Date(row.created_at).toLocaleString()}</td>
                     <td className="px-4 py-3 font-display font-semibold text-foreground">{row.name}</td>
