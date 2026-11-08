@@ -236,6 +236,17 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Stats */}
+      <section className="py-20 bg-muted/50">
+        <div className="container">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat) => (
+              <StatItem key={stat.label} stat={stat} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Trust Bar */}
       <section className="bg-primary py-4 overflow-hidden">
         <div className="flex animate-ticker whitespace-nowrap">
@@ -248,17 +259,6 @@ const Index = () => {
               {item}
             </span>
           ))}
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="py-20 bg-muted/50">
-        <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat) => (
-              <StatItem key={stat.label} stat={stat} />
-            ))}
-          </div>
         </div>
       </section>
 
