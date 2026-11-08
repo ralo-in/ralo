@@ -194,7 +194,7 @@ const Index = () => {
         path="/"
       />
       {/* Hero */}
-      <section className="relative h-[75vh] min-h-[18rem] max-h-[44rem] flex items-center overflow-hidden">
+      <section className="relative h-[60vh] min-h-[18rem] max-h-[44rem] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <HeroSlides />
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
