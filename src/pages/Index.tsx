@@ -141,7 +141,7 @@ const Index = () => {
     <div className="min-h-screen">
       <Seo title="Paddy Transplanters & Farm Equipment | Ralo Agro Genetics" description="Explore Ralo paddy transplanters, agricultural drones, harvesters, pumps and solar irrigation. Request prices and subsidy guidance across 10 Indian states." path="/" />
       {/* Hero */}
-      <section className="relative mt-24 md:mt-28 h-[60vh] min-h-[18rem] max-h-[44rem] flex items-center overflow-hidden">
+      <section className="relative h-[60vh] min-h-[18rem] max-h-[44rem] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={heroBanner}
@@ -150,7 +150,7 @@ const Index = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
         </div>
-        <div className="container relative z-10 py-6 md:py-8">
+        <div className="container relative z-10 pt-24 md:pt-28 pb-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
