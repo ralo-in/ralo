@@ -17,7 +17,15 @@ const AdminCallbacks = () => {
   const [newestFirst, setNewestFirst] = useState(true);
   const [exporting, setExporting] = useState(false);
 
-  const sorted = [...rows].sort((a, b) => {
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
+
+  const sorted = rows.filter((r) => {
+    const t = new Date(r.created_at).getTime();
+    if (fromDate && t < new Date(`${fromDate}T00:00:00`).getTime()) return false;
+    if (toDate && t > new Date(`${toDate}T23:59:59.999`).getTime()) return false;
+    return true;
+  }).sort((a, b) => {
     const d = new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
     return newestFirst ? -d : d;
   });
@@ -120,7 +128,21 @@ const AdminCallbacks = () => {
               Signed in as {admin?.fullName} ({admin?.role === "product_administrator" ? "Product Administrator" : "Callback Administrator"})
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-end gap-2">
+          <label className="flex flex-col text-xs font-display font-semibold text-muted-foreground">
+            From date
+            <input type="date" value={fromDate} max={toDate || undefined} onChange={(e) => setFromDate(e.target.value)}
+              className="mt-1 px-3 py-2 rounded-2xl border border-input bg-background text-sm text-foreground" />
+          </label>
+          <label className="flex flex-col text-xs font-display font-semibold text-muted-foreground">
+            To date
+            <input type="date" value={toDate} min={fromDate || undefined} onChange={(e) => setToDate(e.target.value)}
+              className="mt-1 px-3 py-2 rounded-2xl border border-input bg-background text-sm text-foreground" />
+          </label>
+          {(fromDate || toDate) && (
+            <button onClick={() => { setFromDate(""); setToDate(""); }}
+              className="px-3 py-2.5 rounded-2xl text-sm font-display font-semibold text-primary">Clear</button>
+          )}
           <button
             onClick={() => setNewestFirst((v) => !v)}
             className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-border bg-card text-sm font-display font-semibold text-foreground"
@@ -129,7 +151,7 @@ const AdminCallbacks = () => {
           </button>
           <button
             onClick={downloadExcel}
-            disabled={exporting || rows.length === 0}
+            disabled={exporting || sorted.length === 0}
             className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-accent text-accent-foreground text-sm font-display font-semibold btn-mechanical disabled:opacity-60"
           >
             <Download className="w-4 h-4" /> {exporting ? "Preparing…" : "Download Excel"}
@@ -165,7 +187,11 @@ const AdminCallbacks = () => {
           </div>
         )}
 
-        {!loading && !error && rows.length > 0 && (
+        {!loading && !error && rows.length > 0 && sorted.length === 0 && (
+          <p className="py-16 text-center font-body text-muted-foreground">No callback requests between these dates.</p>
+        )}
+
+        {!loading && !error && sorted.length > 0 && (
           <div className="mt-8 overflow-x-auto rounded-3xl border border-border bg-card shadow-card">
             <table className="w-full min-w-[960px] text-sm font-body">
               <thead className="bg-muted/60 text-left">
