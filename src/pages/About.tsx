@@ -51,6 +51,12 @@ const About = () => {
         <div className="container">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
+              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground leading-tight">
+                “We Don't Just Build Machines, We Build Farmers' Futures.”
+              </h2>
+              <p className="text-muted-foreground mt-3 mb-10 font-body leading-relaxed">
+                Every Ralo machine is designed to save time, cut labour costs and help farm families earn more from every acre. From planting to harvest, we stand beside farmers with dependable equipment, subsidy guidance and local service support.
+              </p>
               <span className="text-xs font-bold uppercase tracking-widest text-primary font-display">Our Mission</span>
               <h2 className="text-3xl font-display font-extrabold text-foreground mt-2">
                 Affordable, Reliable Machines for Every Farmer
