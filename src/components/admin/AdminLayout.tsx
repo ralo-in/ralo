@@ -1,6 +1,6 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, LogOut, Menu, Package, PhoneCall, ShieldCheck, Users, X } from "lucide-react";
+import { Image, LayoutDashboard, LogOut, Menu, Package, PhoneCall, ShieldCheck, Users, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface AdminLayoutProps {
@@ -20,6 +20,7 @@ const AdminLayout = ({ title, subtitle, children }: AdminLayoutProps) => {
   const links = [
     { label: "Dashboard", path: "/administrator", icon: LayoutDashboard, show: true },
     { label: "Products", path: "/administrator/products", icon: Package, show: isAdmin },
+    { label: "Home Banner", path: "/administrator/banners", icon: Image, show: isAdmin },
     { label: "Callbacks", path: "/administrator/callbacks", icon: PhoneCall, show: true },
     { label: "Administrator & Staff", path: "/administrator/team", icon: Users, show: isAdmin },
   ].filter((l) => l.show);

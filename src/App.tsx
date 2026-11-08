@@ -21,6 +21,7 @@ import AdminProducts from "./pages/admin/AdminProducts.tsx";
 import AdminCallbacks from "./pages/admin/AdminCallbacks.tsx";
 import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
 import AdminTeam from "./pages/admin/AdminTeam.tsx";
+import AdminBanners from "./pages/admin/AdminBanners.tsx";
 
 const LEGACY_PANEL_URL = "https://origin.raloagrogenetics.com/adminpanel/admin/login.php";
 
@@ -76,6 +77,14 @@ const App = () => (
               element={
                 <ProtectedRoute allowedRoles={["product_administrator"]}>
                   <AdminProducts />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/administrator/banners"
+              element={
+                <ProtectedRoute allowedRoles={["product_administrator"]}>
+                  <AdminBanners />
                 </ProtectedRoute>
               }
             />

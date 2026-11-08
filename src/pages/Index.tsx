@@ -11,6 +11,7 @@ import { toSpecList } from "@/lib/productImages";
 import { sortByProductPriority } from "@/lib/productSort";
 import type { Tables } from "@/integrations/supabase/types";
 import { testimonials } from "@/data/testimonials";
+import { fetchBanners } from "@/lib/banners";
 
 const trustItems = [
   "10,000+ Machines Sold",
@@ -81,6 +82,44 @@ function HomeProductGrid() {
   );
 }
 
+function HeroSlides() {
+  const [slides, setSlides] = useState<string[]>([]);
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    fetchBanners().then((b) => setSlides(b.map((x) => x.url)));
+  }, []);
+  const list = slides.length ? slides : [heroBanner];
+  useEffect(() => {
+    if (list.length < 2) return;
+    const t = setInterval(() => setIndex((i) => (i + 1) % list.length), 5000);
+    return () => clearInterval(t);
+  }, [list.length]);
+  return (
+    <>
+      {list.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt={i === 0 ? "Ralo rice transplanters in a green paddy field" : `Ralo banner slide ${i + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${i === index % list.length ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
+      {list.length > 1 && (
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+          {list.map((_, i) => (
+            <button
+              key={i}
+              aria-label={`Show slide ${i + 1}`}
+              onClick={() => setIndex(i)}
+              className={`h-2 rounded-full transition-all ${i === index % list.length ? "w-6 bg-primary-foreground" : "w-2 bg-primary-foreground/50"}`}
+            />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 function useCountUp(target: number, duration = 2000) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
@@ -143,11 +182,7 @@ const Index = () => {
       {/* Hero */}
       <section className="relative h-[60vh] min-h-[18rem] max-h-[44rem] flex items-center overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src={heroBanner}
-            alt="Ralo rice transplanters in a green paddy field at sunrise"
-            className="w-full h-full object-cover object-center"
-          />
+          <HeroSlides />
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
         </div>
         <div className="container relative z-10 pt-24 md:pt-28 pb-6">
