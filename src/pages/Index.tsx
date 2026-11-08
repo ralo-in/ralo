@@ -27,7 +27,7 @@ const stats = [
   { value: 10000, suffix: "+", label: "Machines Sold", labelTe: "యంత్రాలు అమ్మబడ్డాయి" },
   { map: true, label: "States Covered", labelTe: "రాష్ట్రాలు" },
   { value: 50, suffix: "+", label: "Dealer Partners", labelTe: "డీలర్ భాగస్వాములు" },
-  { value: 101, suffix: "%", label: "Customer Satisfaction", labelTe: "కస్టమర్ సంతృప్తి" },
+  { value: 99.99, suffix: "%", label: "Customer Satisfaction", labelTe: "కస్టమర్ సంతృప్తి" },
 ];
 
 type Product = Tables<"products">;
