@@ -189,8 +189,8 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <Seo
-        title="Paddy Transplanters & Farm Equipment | Ralo Agro Genetics"
-        description="Explore Ralo paddy transplanters, agricultural drones, harvesters, pumps and solar irrigation. Request prices and subsidy guidance across 10 Indian states."
+        title="Ralo | Paddy & Rice Transplanters, Agricultural Drones, Farm Equipment"
+        description="Ralo Agro Genetics – paddy transplanters, rice transplanters, agricultural spraying drones, harvesters, pumps and solar irrigation. Subsidy guidance across 10 Indian states."
         path="/"
       />
       {/* Hero */}
