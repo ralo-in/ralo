@@ -22,6 +22,13 @@ import AdminCallbacks from "./pages/admin/AdminCallbacks.tsx";
 import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
 import AdminTeam from "./pages/admin/AdminTeam.tsx";
 
+const LEGACY_PANEL_URL = "https://origin.raloagrogenetics.com/adminpanel/admin/login.php";
+
+const LegacyPanelRedirect = () => {
+  window.location.replace(LEGACY_PANEL_URL);
+  return null;
+};
+
 const queryClient = new QueryClient();
 
 function RouteIndexing() {
@@ -85,6 +92,8 @@ const App = () => (
             <Route path="/admin/team" element={<Navigate to="/administrator/team" replace />} />
             <Route path="/admin/products" element={<Navigate to="/administrator/products" replace />} />
             <Route path="/admin/callbacks" element={<Navigate to="/administrator/callbacks" replace />} />
+            <Route path="/adminpanel" element={<LegacyPanelRedirect />} />
+            <Route path="/adminpanel/*" element={<LegacyPanelRedirect />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Footer />

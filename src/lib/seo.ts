@@ -1,4 +1,4 @@
-export const SITE_URL = "https://shop.raloagrogenetics.com";
+export const SITE_URL = "https://raloagrogenetics.com";
 
 export function sitePageUrl(path: string) {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
