@@ -57,6 +57,14 @@ const About = () => {
                 Every Ralo machine is designed to save time, cut labour costs and help farm families earn more from every acre. From planting to harvest, we stand beside farmers with dependable equipment, subsidy guidance and local service support.
               </p>
             </div>
+            <div className="max-w-3xl mx-auto text-center mb-12">
+              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground leading-tight">
+                “Innovation in Every Machine, Progress in Every Field.”
+              </h2>
+              <p className="text-muted-foreground mt-3 font-body leading-relaxed">
+                We bring modern technology like transplanters, drones and solar irrigation to Indian farms. Each machine is tested in real fields, so farmers can plant faster, use less water and labour, and see better harvests season after season.
+              </p>
+            </div>
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-primary font-display">Our Mission</span>
