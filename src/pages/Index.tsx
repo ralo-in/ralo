@@ -97,12 +97,17 @@ function HeroSlides() {
   return (
     <>
       {list.map((src, i) => (
-        <img
+        <div
           key={src}
-          src={src}
-          alt={i === 0 ? "Ralo rice transplanters in a green paddy field" : `Ralo banner slide ${i + 1}`}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${i === index % list.length ? "opacity-100" : "opacity-0"}`}
-        />
+          className={`absolute inset-0 transition-opacity duration-700 ${i === index % list.length ? "opacity-100" : "opacity-0"}`}
+        >
+          <img src={src} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70" />
+          <img
+            src={src}
+            alt={i === 0 ? "Ralo rice transplanters in a green paddy field" : `Ralo banner slide ${i + 1}`}
+            className="relative w-full h-full object-contain object-center"
+          />
+        </div>
       ))}
       {list.length > 1 && (
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex gap-2">
