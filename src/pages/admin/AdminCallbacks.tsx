@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertCircle, Inbox, Loader2, Mail, MapPin, Phone } from "lucide-react";
+import { AlertCircle, Inbox, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "@/hooks/use-toast";
@@ -96,72 +96,59 @@ const AdminCallbacks = () => {
         )}
 
         {!loading && !error && rows.length > 0 && (
-          <div className="mt-8 space-y-4">
-            {rows.map((row) => (
-              <div key={row.id} className="bg-card rounded-3xl border border-border p-6 shadow-card">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <h3 className="font-display font-bold text-foreground">{row.name}</h3>
-                    <div className="flex flex-wrap gap-4 mt-2 text-sm text-muted-foreground font-body">
-                      {row.phone_number && (
-                        <span className="flex items-center gap-1.5">
-                          <Phone className="w-3.5 h-3.5" /> {row.phone_number}
-                        </span>
-                      )}
-                      {row.email && (
-                        <span className="flex items-center gap-1.5">
-                          <Mail className="w-3.5 h-3.5" /> {row.email}
-                        </span>
-                      )}
-                      {row.location && (
-                        <span className="flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5" /> {row.location}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-[10px] uppercase font-display font-bold tracking-widest text-primary">
-                      {row.inquiry_type}
-                    </span>
-                    <p className="text-xs text-muted-foreground font-body mt-1">
-                      {new Date(row.created_at).toLocaleString()}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="text-sm font-body text-foreground mt-4 whitespace-pre-line">{row.message}</p>
-
-                <div className="flex flex-wrap items-center gap-3 mt-5">
-                  <span
-                    className={`px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase ${
-                      row.is_answered ? "bg-accent/15 text-accent" : "bg-muted text-muted-foreground"
-                    }`}
-                  >
-                    {row.is_answered ? "responded" : "not_responded"}
-                  </span>
-                  <button
-                    onClick={() => toggleAnswered(row)}
-                    disabled={savingId === row.id}
-                    className="px-4 py-2 rounded-2xl bg-primary text-primary-foreground text-sm font-display font-semibold btn-mechanical disabled:opacity-60"
-                  >
-                    {savingId === row.id
-                      ? "Saving…"
-                      : row.is_answered
-                        ? "Mark as not responded"
-                        : "Mark as responded"}
-                  </button>
-                </div>
-
-                <textarea
-                  defaultValue={row.internal_notes ?? ""}
-                  onBlur={(e) => saveNotes(row, e.target.value)}
-                  placeholder="Internal notes (saved when you click away)"
-                  rows={2}
-                  className="w-full mt-4 px-4 py-3 rounded-2xl border border-input bg-background text-sm font-body outline-none focus:ring-2 focus:ring-ring resize-none"
-                />
-              </div>
-            ))}
+          <div className="mt-8 overflow-x-auto rounded-3xl border border-border bg-card shadow-card">
+            <table className="w-full min-w-[960px] text-sm font-body">
+              <thead className="bg-muted/60 text-left">
+                <tr className="text-[11px] uppercase tracking-wider font-display font-bold text-muted-foreground">
+                  <th className="px-4 py-3">Date</th>
+                  <th className="px-4 py-3">Name</th>
+                  <th className="px-4 py-3">Phone</th>
+                  <th className="px-4 py-3">Email</th>
+                  <th className="px-4 py-3">Place</th>
+                  <th className="px-4 py-3">Type</th>
+                  <th className="px-4 py-3">Message</th>
+                  <th className="px-4 py-3">Notes</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.id} className="border-t border-border align-top">
+                    <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{new Date(row.created_at).toLocaleString()}</td>
+                    <td className="px-4 py-3 font-display font-semibold text-foreground">{row.name}</td>
+                    <td className="px-4 py-3 whitespace-nowrap">{row.phone_number ?? "—"}</td>
+                    <td className="px-4 py-3">{row.email ?? "—"}</td>
+                    <td className="px-4 py-3">{row.location ?? "—"}</td>
+                    <td className="px-4 py-3 text-primary font-display font-semibold">{row.inquiry_type}</td>
+                    <td className="px-4 py-3 max-w-[16rem] whitespace-pre-line">{row.message}</td>
+                    <td className="px-4 py-3">
+                      <textarea
+                        defaultValue={row.internal_notes ?? ""}
+                        onBlur={(e) => saveNotes(row, e.target.value)}
+                        placeholder="Notes"
+                        rows={2}
+                        className="w-40 px-2 py-1.5 rounded-xl border border-input bg-background text-xs outline-none focus:ring-2 focus:ring-ring resize-none"
+                      />
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className={`px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase whitespace-nowrap ${row.is_answered ? "bg-accent/15 text-accent" : "bg-muted text-muted-foreground"}`}>
+                        {row.is_answered ? "Responded" : "Not responded"}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        onClick={() => toggleAnswered(row)}
+                        disabled={savingId === row.id}
+                        className="px-3 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-display font-semibold whitespace-nowrap btn-mechanical disabled:opacity-60"
+                      >
+                        {savingId === row.id ? "Saving…" : row.is_answered ? "Mark not responded" : "Mark responded"}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </div>
