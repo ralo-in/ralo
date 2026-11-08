@@ -232,7 +232,7 @@ const Contact = () => {
                       <MessageCircle className="w-5 h-5 text-accent" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold font-display">WhatsApp · +91 {WHATSAPP_NUMBER.slice(0, 5)} {WHATSAPP_NUMBER.slice(5)}</p>
+                      <p className="text-sm font-semibold font-display">WhatsApp · +91{WHATSAPP_NUMBER}</p>
                       <p className="text-xs text-muted-foreground font-body">Fastest response</p>
                     </div>
                   </a>
