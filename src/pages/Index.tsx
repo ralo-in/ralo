@@ -141,7 +141,7 @@ const Index = () => {
     <div className="min-h-screen">
       <Seo title="Paddy Transplanters & Farm Equipment | Ralo Agro Genetics" description="Explore Ralo paddy transplanters, agricultural drones, harvesters, pumps and solar irrigation. Request prices and subsidy guidance across 10 Indian states." path="/" />
       {/* Hero */}
-      <section className="relative mt-24 md:mt-28 h-[15rem] sm:h-[17rem] lg:h-[19rem] flex items-center overflow-hidden">
+      <section className="relative mt-24 md:mt-28 h-[60vh] min-h-[18rem] max-h-[44rem] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={heroBanner}
