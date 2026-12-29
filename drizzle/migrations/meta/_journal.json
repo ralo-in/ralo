@@ -71,6 +71,13 @@
       "when": 1794148941880,
       "tag": "0009_home_banners",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798517092166,
+      "tag": "0010_restrict_banner_storage_reads",
+      "breakpoints": true
     }
   ]
 }

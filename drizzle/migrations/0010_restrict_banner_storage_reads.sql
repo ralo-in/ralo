@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Listed banner files are viewable" ON storage.objects;
