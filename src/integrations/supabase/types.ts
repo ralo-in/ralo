@@ -27,6 +27,7 @@ export type Database = {
           user_code: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -66,6 +67,7 @@ export type Database = {
           user_code: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -110,6 +112,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answered_at?: string | null
           assigned_to?: string | null
@@ -153,6 +156,7 @@ export type Database = {
           image_path: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -181,10 +185,11 @@ export type Database = {
           sku: string | null
           slug: string | null
           sort_order: number
-          specifications: Json
+          specifications: NonNullable<Json>
           subsidy_eligible: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -198,7 +203,7 @@ export type Database = {
           sku?: string | null
           slug?: string | null
           sort_order?: number
-          specifications?: Json
+          specifications?: NonNullable<Json>
           subsidy_eligible?: boolean
           updated_at?: string
         }
@@ -215,7 +220,7 @@ export type Database = {
           sku?: string | null
           slug?: string | null
           sort_order?: number
-          specifications?: Json
+          specifications?: NonNullable<Json>
           subsidy_eligible?: boolean
           updated_at?: string
         }
@@ -228,6 +233,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
